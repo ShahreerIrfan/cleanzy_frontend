@@ -1,24 +1,36 @@
-import Image from "next/image";
 import SessionButton from "../../sign-in/session-button";
 import DashboardIcon from "./dashboard-icon";
+import DashboardSearch from "./dashboard-search";
 
-export default function DashboardHeader({ email, role }: { email?: string; role: string }) {
+export default function DashboardHeader({ email, role, displayName, expanded, navigationId, toggle }: {
+  email?: string;
+  role: string;
+  displayName: string;
+  expanded: boolean;
+  navigationId: string;
+  toggle: () => void;
+}) {
+  const initials = displayName.trim().split(/\s+/).slice(0, 2).map(part => part.charAt(0)).join("").toUpperCase();
   return (
-    <header className="dash-header">
-      <div>
-        <h1>Admin Dashboard</h1>
-        <p>Overview of bookings, customers, cleaners and revenue for CLEENZY in Toronto.</p>
-      </div>
+    <header className="dash-topbar">
+      <button type="button" className="dash-icon-button" aria-label="Toggle navigation" aria-controls={navigationId}
+        aria-expanded={expanded} onClick={toggle}><DashboardIcon name="menu" /></button>
       <div className="dash-toolbar">
-        <span className="dash-control dash-city"><DashboardIcon name="pin" />Toronto, ON<DashboardIcon name="chevron" /></span>
-        <span className="dash-control dash-search"><DashboardIcon name="search" />Search bookings, customers, cleaners...</span>
-        <span className="dash-bell" aria-label="Notifications"><DashboardIcon name="bell" /></span>
-        <details className="dash-account">
-          <summary>
-            <Image src="/cleenzy/dashboard/admin.webp" width={50} height={50} alt="" />
-            Admin <DashboardIcon name="chevron" />
+        <details className="dash-dropdown dash-location">
+          <summary className="dash-control"><DashboardIcon name="map-pin" />Toronto, ON<DashboardIcon name="chevron-down" /></summary>
+          <div className="dash-popover" role="status">Toronto, ON · Current location</div>
+        </details>
+        <DashboardSearch />
+        <details className="dash-dropdown dash-notifications">
+          <summary className="dash-icon-button" aria-label="Notifications"><DashboardIcon name="bell" /></summary>
+          <div className="dash-popover" role="status">No notifications available.</div>
+        </details>
+        <details className="dash-dropdown dash-account">
+          <summary aria-label="Account menu">
+            <span className="dash-avatar" aria-hidden="true">{initials}</span>
+            <span className="dash-account-name">{displayName}</span><DashboardIcon name="chevron-down" />
           </summary>
-          <div className="dash-account-menu">
+          <div className="dash-popover dash-account-menu">
             <strong>{role}</strong>
             {email && <p>{email}</p>}
             <SessionButton action="logout" />

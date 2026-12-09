@@ -1,34 +1,40 @@
 import Image from "next/image";
+import Link from "next/link";
 import DashboardIcon, { type IconName } from "./dashboard-icon";
 
-const navigation: { title: string; icon: IconName }[] = [
-  { title: "Dashboard", icon: "home" },
-  { title: "Bookings", icon: "calendar" },
+const navigation: { title: string; icon: IconName; href?: string }[] = [
+  { title: "Dashboard", icon: "home", href: "/dashboard" },
+  { title: "Bookings", icon: "calendar", href: "/dashboard/bookings" },
   { title: "Customers", icon: "users" },
-  { title: "Cleaners", icon: "cleaner" },
-  { title: "Services", icon: "sparkle" },
-  { title: "Payments", icon: "payment" },
+  { title: "Cleaners", icon: "user" },
+  { title: "Services", icon: "services" },
+  { title: "Payments", icon: "payments" },
   { title: "Reports", icon: "reports" },
-  { title: "Settings", icon: "settings" },
 ];
 
-export default function DashboardSidebar() {
+export default function DashboardSidebar({ section, close }: { section: "overview" | "bookings"; close?: () => void }) {
   return (
     <aside className="dash-sidebar">
-      <Image className="dash-sidebar-brand" src="/cleenzy/dashboard/sidebar-brand.webp" width={236} height={163}
-        alt="Cleenzy Cleaning Services" preload />
-      <nav aria-label="Admin sections">
-        <ul>
-          {navigation.map(({ title, icon }) => (
-            <li key={title}>
-              <span className="dash-nav-item" aria-current={title === "Dashboard" ? "page" : undefined}>
-                <DashboardIcon name={icon} />{title}
-              </span>
-            </li>
-          ))}
-        </ul>
+      <Link href="/dashboard" className="dash-brand" onClick={close} aria-label="Cleenzy dashboard">
+        <Image src="/cleenzy/logo.png" alt="Cleenzy" width={273} height={182} sizes="140px" />
+      </Link>
+      {close && <button type="button" className="dash-icon-button dash-drawer-close" aria-label="Close navigation" onClick={close}>
+        <DashboardIcon name="close" />
+      </button>}
+      <nav aria-label="Admin navigation">
+        <p>Main</p>
+        <ul>{navigation.map(({ title, icon, href }) => {
+          const active = (section === "overview" && title === "Dashboard") || (section === "bookings" && title === "Bookings");
+          const content = <><DashboardIcon name={icon} />{title}</>;
+          return <li key={title}>{href
+            ? <Link href={href} className="dash-nav-item" aria-current={active ? "page" : undefined} onClick={close}>{content}</Link>
+            : <span className="dash-nav-item" aria-disabled="true">{content}</span>}</li>;
+        })}</ul>
+        <div className="dash-nav-settings">
+          <p>Settings</p>
+          <span className="dash-nav-item" aria-disabled="true"><DashboardIcon name="settings" />Settings</span>
+        </div>
       </nav>
-      <div className="dash-sidebar-location"><DashboardIcon name="pin" />Toronto, ON, Canada</div>
     </aside>
   );
 }

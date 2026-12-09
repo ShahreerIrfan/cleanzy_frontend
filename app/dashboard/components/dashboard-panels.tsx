@@ -1,39 +1,29 @@
 import type { ReactNode } from "react";
 import DashboardIcon, { type IconName } from "./dashboard-icon";
+import type { OverviewCounts } from "./dashboard-overview";
 
-export function PanelHeading({ icon, title, description, children }: {
-  icon: IconName;
-  title: string;
-  description: string;
-  children?: ReactNode;
-}) {
+export function PanelHeading({ title, description, children }: { title: string; description: string; children?: ReactNode }) {
   return (
     <header className="dash-panel-heading">
-      <DashboardIcon name={icon} />
-      <div><h2>{title}</h2><p>{description}</p></div>
-      {children}
+      <div><h2>{title}</h2><p>{description}</p></div>{children}
     </header>
   );
 }
 
-const metrics: { title: string; value: string; change: string; icon: IconName; color: "blue" | "green" }[] = [
-  { title: "Total Bookings", value: "1,248", change: "12.8%", icon: "booking", color: "blue" },
-  { title: "Total Customers", value: "892", change: "9.4%", icon: "users", color: "green" },
-  { title: "Active Cleaners", value: "46", change: "6.9%", icon: "cleaner", color: "blue" },
-  { title: "Revenue", value: "CAD $56,320", change: "18.7%", icon: "coins", color: "green" },
-];
-
-export function Metrics() {
+export default function Metrics({ counts }: { counts: OverviewCounts | null }) {
+  const metrics: { title: string; value?: number; icon: IconName; context: string }[] = [
+    { title: "Total Bookings", icon: "calendar-check", context: "Booking data unavailable" },
+    { title: "Total Customers", icon: "users", value: counts?.customers, context: "Registered customers" },
+    { title: "Active Cleaners", icon: "user", value: counts?.active_cleaners, context: "Approved and online" },
+    { title: "Revenue", icon: "coins", context: "Payment data unavailable" },
+  ];
   return (
-    <section className="dash-metrics" aria-label="Key metrics">
-      {metrics.map(({ title, value, change, icon, color }) => (
-        <article className={"dash-metric dash-metric-" + color} key={title}>
-          <div className="dash-metric-icon"><DashboardIcon name={icon} /></div>
-          <div>
-            <h2>{title}</h2>
-            <strong>{value}</strong>
-            <p><span>↑ +{change}</span> vs. last 30 days</p>
-          </div>
+    <section id="key-metrics" className="dash-metrics" aria-label="Key metrics">
+      {!counts && <p className="dash-metrics-error" role="alert">Live account metrics could not be loaded.</p>}
+      {metrics.map(({ title, value, icon, context }) => (
+        <article className="dash-metric" key={title}>
+          <span className="dash-metric-icon"><DashboardIcon name={icon} /></span>
+          <div><h2>{title}</h2><strong>{value?.toLocaleString("en-CA") ?? "—"}</strong><p>{context}</p></div>
         </article>
       ))}
     </section>
