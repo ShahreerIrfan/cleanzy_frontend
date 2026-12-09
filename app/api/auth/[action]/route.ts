@@ -5,11 +5,11 @@ import {
   clearCookie,
   cookieNames,
   djangoRequest,
-  isPortalRole,
+  workspaceForRole,
   readPackedCookie,
   setChallenge,
   setSession,
-} from "@/app/admin-session";
+} from "@/app/auth-session";
 
 const actions = new Set(["login", "verify", "refresh", "logout"]);
 const maxBodySize = 10_239;
@@ -71,7 +71,7 @@ function upstreamError(response: Response, action: string) {
   }
   if ([400, 401, 403].includes(response.status)) {
     const message = {
-      login: "Invalid email or password.",
+      login: "Invalid sign-in credentials.",
       verify: "Invalid or expired verification code.",
       refresh: "Your session has expired. Please sign in again.",
       logout: "Your session has expired. Please sign in again.",
@@ -81,7 +81,7 @@ function upstreamError(response: Response, action: string) {
   return authResponse({ error: "Authentication is temporarily unavailable." }, 503);
 }
 
-export async function GET(_request: NextRequest, context: RouteContext<"/api/admin/auth/[action]">) {
+export async function GET(_request: NextRequest, context: RouteContext<"/api/auth/[action]">) {
   const { action } = await context.params;
   return actions.has(action)
     ? authResponse({ error: "Method not allowed." }, 405, { Allow: "POST, OPTIONS" })
@@ -93,13 +93,13 @@ export const PUT = GET;
 export const PATCH = GET;
 export const DELETE = GET;
 
-export async function OPTIONS(_request: NextRequest, context: RouteContext<"/api/admin/auth/[action]">) {
+export async function OPTIONS(_request: NextRequest, context: RouteContext<"/api/auth/[action]">) {
   const { action } = await context.params;
   if (!actions.has(action)) return authResponse({ error: "Resource not found." }, 404);
   return new Response(null, { status: 204, headers: { Allow: "POST, OPTIONS", "Cache-Control": "no-store" } });
 }
 
-export async function POST(request: NextRequest, context: RouteContext<"/api/admin/auth/[action]">) {
+export async function POST(request: NextRequest, context: RouteContext<"/api/auth/[action]">) {
   const { action } = await context.params;
   if (!actions.has(action)) return authResponse({ error: "Resource not found." }, 404);
   if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
@@ -113,12 +113,17 @@ export async function POST(request: NextRequest, context: RouteContext<"/api/adm
   let payload: Record<string, unknown>;
   let remember = false;
   if (action === "login") {
-    const { email, password, remember: rememberDevice } = body;
-    if (Object.keys(body).length !== 3
-      || typeof email !== "string" || email.length > 254
-      || typeof password !== "string" || password.length > 128
-      || typeof rememberDevice !== "boolean") return invalidRequest();
-    payload = { email, password };
+    const { email, phone_number: phone, password, remember: rememberDevice } = body;
+    const hasEmail = typeof email === "string" && email.length <= 254;
+    const hasPhone = typeof phone === "string" && /^\+?1?[2-9][0-9]{9}$/.test(phone);
+    const hasPassword = typeof password === "string" && password.length > 0 && password.length <= 128;
+    const sms = hasPhone && !Object.hasOwn(body, "password");
+    if (hasEmail === hasPhone || typeof rememberDevice !== "boolean"
+      || (!hasPassword && !sms) || Object.keys(body).length !== (sms ? 2 : 3)
+      || Object.keys(body).some(key => !["email", "phone_number", "password", "remember"].includes(key))) {
+      return invalidRequest();
+    }
+    payload = hasEmail ? { email, password } : sms ? { phone_number: phone } : { phone_number: phone, password };
     remember = rememberDevice;
   } else if (action === "verify") {
     if (Object.keys(body).length !== 1 || typeof body.code !== "string" || !/^[0-9]{6}$/.test(body.code)) {
@@ -150,22 +155,31 @@ export async function POST(request: NextRequest, context: RouteContext<"/api/adm
     }
 
     const upstream = await djangoRequest("/api/" + action + "/", { body: payload });
-    if (!upstream.ok) return upstreamError(upstream, action);
+    if (!upstream.ok) {
+      if (action === "login" && upstream.status === 403) {
+        const result = await upstream.json();
+        if (result.error === "Cleaner account approval is required.") {
+          return authResponse({ error: result.error }, 403);
+        }
+      }
+      return upstreamError(upstream, action);
+    }
     const result = await upstream.json();
 
-    if (action === "login") {
-      if (upstream.status !== 202 || result.method !== "totp" || typeof result.challenge_id !== "string") {
-        return authResponse({ error: "Invalid email or password." }, 401);
+    if (action === "login" && upstream.status === 202) {
+      if (!["totp", "sms_otp"].includes(result.method) || typeof result.challenge_id !== "string") {
+        return authResponse({ error: "Sign-in could not be completed." }, 503);
       }
-      const response = authResponse({ verificationRequired: true }, 202);
+      const response = authResponse({ method: result.method }, 202);
       setChallenge(response, result.challenge_id, remember);
       return response;
     }
 
-    if (!isPortalRole(result.user?.role) || typeof result.access !== "string" || typeof result.refresh !== "string") {
+    const destination = workspaceForRole(result.user?.role);
+    if (!destination || typeof result.access !== "string" || typeof result.refresh !== "string") {
       return authResponse({ error: "Access denied." }, 403);
     }
-    const response = authResponse({ signedIn: true });
+    const response = authResponse({ destination });
     setSession(response, result.access, result.refresh, remember);
     clearCookie(response, cookieNames.challenge);
     return response;

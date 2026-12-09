@@ -11,19 +11,20 @@ export default function SessionButton({ action }: { action: "refresh" | "logout"
     setError("");
     setPending(true);
     try {
-      const response = await fetch("/api/admin/auth/" + action, {
+      const response = await fetch("/api/auth/" + action, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: "{}",
       });
       if (response.ok || response.status === 401) {
-        window.location.replace(action === "refresh" && response.ok ? "/dashboard" : "/");
+        const result = await response.json();
+        window.location.replace(action === "refresh" && response.ok ? result.destination : "/");
         return;
       }
       const result = await response.json();
       setError(result.error ?? "Please try again.");
     } catch {
-      setError("The admin portal is temporarily unavailable. Try again shortly.");
+      setError("Sign-in is temporarily unavailable. Try again shortly.");
     }
     setPending(false);
   }

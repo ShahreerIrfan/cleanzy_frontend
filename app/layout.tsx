@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Admin Login | Cleenzy",
-  description: "Sign in to the Cleenzy Admin Portal.",
+  title: "Sign in | Cleenzy",
+  description: "Sign in to your Cleenzy account.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

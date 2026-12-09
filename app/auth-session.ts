@@ -31,6 +31,13 @@ export function isPortalRole(role: unknown): role is keyof typeof roles {
   return typeof role === "string" && Object.hasOwn(roles, role);
 }
 
+export function workspaceForRole(role: unknown) {
+  if (isPortalRole(role)) return "/dashboard";
+  if (role === "CUSTOMER") return "/workspace/customer";
+  if (role === "CLEANER") return "/workspace/cleaner";
+  return null;
+}
+
 export async function djangoRequest(
   path: string,
   options: { body?: Record<string, unknown>; access?: string } = {},
