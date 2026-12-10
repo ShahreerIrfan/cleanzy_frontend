@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CatalogView } from "../services/types";
 import DashboardIcon, { type IconName } from "./dashboard-icon";
 
 const navigation: { title: string; icon: IconName; href?: string }[] = [
@@ -12,7 +13,7 @@ const navigation: { title: string; icon: IconName; href?: string }[] = [
   { title: "Reports", icon: "reports" },
 ];
 
-export default function DashboardSidebar({ section, close }: { section: "overview" | "bookings" | "services"; close?: () => void }) {
+export default function DashboardSidebar({ section, catalogView, close }: { section: "overview" | "bookings" | "services"; catalogView: CatalogView; close?: () => void }) {
   return (
     <aside className="dash-sidebar">
       <Link href="/dashboard" className="dash-brand" onClick={close} aria-label="Cleenzy dashboard">
@@ -24,6 +25,23 @@ export default function DashboardSidebar({ section, close }: { section: "overvie
       <nav aria-label="Admin navigation">
         <p>Main</p>
         <ul>{navigation.map(({ title, icon, href }) => {
+          if (title === "Services") {
+            const links = [
+              { label: "All Services", href: "/dashboard/services", key: "all" },
+              { label: "Service Categories", href: "/dashboard/services/categories", key: "categories" },
+              { label: "Add-ons", href: "/dashboard/services/add-ons", key: "add-ons" },
+              { label: "Packages & Pricing", href: "/dashboard/bookings#package-settings", key: "packages" },
+            ];
+            return (
+              <li key={title}><details className="dash-service-nav" open={section === "services"}>
+                <summary className="dash-nav-item" data-selected={section === "services"}>
+                  <DashboardIcon name="services" />Services<DashboardIcon name="chevron-down" />
+                </summary>
+                <ul>{links.map(link => <li key={link.key}><Link href={link.href} onClick={close}
+                  aria-current={section === "services" && catalogView === link.key ? "page" : undefined}>{link.label}</Link></li>)}</ul>
+              </details></li>
+            );
+          }
           const active = (section === "overview" && title === "Dashboard") || (section === "bookings" && title === "Bookings") || (section === "services" && title === "Services");
           const content = <><DashboardIcon name={icon} />{title}</>;
           return <li key={title}>{href

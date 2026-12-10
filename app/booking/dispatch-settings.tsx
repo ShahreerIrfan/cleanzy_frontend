@@ -41,7 +41,7 @@ export default function DispatchSettings({ variants, providers, services, canEdi
     <details className="booking-config">
       <summary>Packages &amp; provider coverage</summary>
       <div className="booking-config-columns">
-        <section><h3>Package variants</h3>
+        <section id="package-settings"><h3>Package variants</h3>
           {canEdit && <button type="button" className="booking-secondary" onClick={() => {
             setVariant(null); setProvider(undefined); setMessage("");
           }}>Add package</button>}

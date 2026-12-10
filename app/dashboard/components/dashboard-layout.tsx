@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import type { CatalogView } from "../services/types";
 import DashboardSidebar from "./dashboard-sidebar";
 import DashboardHeader from "./dashboard-header";
 import DashboardOverview, { type OverviewCounts } from "./dashboard-overview";
@@ -15,12 +16,13 @@ function subscribe(callback: () => void) {
 function isNarrow() { return window.matchMedia(narrowLayout).matches; }
 function serverLayout() { return false; }
 
-export default function DashboardLayout({ email, role, displayName, counts, section, date, children }: {
+export default function DashboardLayout({ email, role, displayName, counts, section, catalogView, date, children }: {
   email?: string;
   role: string;
   displayName: string;
   counts: OverviewCounts | null;
   section: "overview" | "bookings" | "services";
+  catalogView: CatalogView;
   children?: ReactNode;
   date: string;
 }) {
@@ -48,12 +50,12 @@ export default function DashboardLayout({ email, role, displayName, counts, sect
   return (
     <div className={"dash-layout" + (collapsed ? " dash-layout-collapsed" : "")}>
       <div id="dashboard-navigation" className="dash-desktop-sidebar" hidden={collapsed}>
-        <DashboardSidebar section={section} />
+        <DashboardSidebar section={section} catalogView={catalogView} />
       </div>
       {narrow && (
         <dialog id="dashboard-navigation-drawer" className="dash-drawer" ref={dialog} aria-label="Admin navigation" onClose={() => setDrawer(false)}
           onClick={event => { if (event.target === event.currentTarget) closeDrawer(); }}>
-          <DashboardSidebar section={section} close={closeDrawer} />
+          <DashboardSidebar section={section} catalogView={catalogView} close={closeDrawer} />
         </dialog>
       )}
       <div className="dash-main">

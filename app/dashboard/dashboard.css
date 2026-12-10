@@ -216,3 +216,12 @@ a.dash-nav-item:hover { background: #eff7f1; }
   .dash-account summary > img { display: none; }
   .dash-revenue-figure { margin-inline: 0; }
 }
+
+.dash-service-nav summary { list-style: none; cursor: pointer; }
+.dash-service-nav summary::-webkit-details-marker { display: none; }
+.dash-service-nav summary img:last-child { margin-left: auto; width: 16px; height: 16px; }
+.dash-service-nav[open] summary img:last-child { transform: rotate(180deg); }
+.dash-service-nav summary[data-selected="true"] { background: #e7f9eb; color: #086535; font-weight: 700; border-left-color: #19802e; }
+.dash-service-nav ul { margin: 6px 0 8px 27px; padding-left: 12px; border-left: 1px solid #d9e4ed; }
+.dash-service-nav li a { display: block; padding: 8px; border-radius: 6px; font-size: .875rem; color: #4c5d72; }
+.dash-service-nav li a:hover, .dash-service-nav li a[aria-current] { background: #eef8f0; color: #086535; }

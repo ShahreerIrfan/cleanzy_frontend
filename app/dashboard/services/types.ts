@@ -26,10 +26,13 @@ export type Service = CatalogItem & {
   image_url: string;
   image_alt: string;
   categories: string[];
+  category: number | null;
   checklist: { title: string; items: string[] }[];
   exclusions: string[];
 };
-export type Resource = "services" | "add-ons";
+export type Category = CatalogItem;
+export type CatalogView = "all" | "categories" | "add-ons";
+export type Resource = "services" | "add-ons" | "service-categories";
 
 const currency = new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" });
 export const formatPrice = (price: string) => currency.format(Number(price));

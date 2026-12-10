@@ -40,19 +40,20 @@ export function workspaceForRole(role: unknown) {
 
 export async function djangoRequest(
   path: string,
-  options: { body?: Record<string, unknown>; access?: string; method?: "POST" | "PATCH" } = {},
+  options: { body?: Record<string, unknown>; form?: FormData; access?: string; method?: "POST" | "PATCH" } = {},
 ) {
   const headers = new Headers({ Accept: "application/json" });
   if (options.body) {
     headers.set("Content-Type", "application/json");
     headers.set("Origin", appOrigin);
   }
+  if (options.form) headers.set("Origin", appOrigin);
   if (options.access) headers.set("Authorization", "Bearer " + options.access);
 
   return fetch(new URL(path, apiBase), {
-    method: options.method ?? (options.body ? "POST" : "GET"),
+    method: options.method ?? ((options.body || options.form) ? "POST" : "GET"),
     headers,
-    body: options.body ? JSON.stringify(options.body) : undefined,
+    body: options.form ?? (options.body ? JSON.stringify(options.body) : undefined),
     cache: "no-store",
     redirect: "error",
     signal: AbortSignal.timeout(10_000),
