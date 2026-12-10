@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { saveCatalogItem } from "./actions";
+import ServiceDetailFields, { serviceDetails } from "./service-detail-fields";
 import { formatPrice, type AddOn, type Resource, type Service } from "./types";
 
 type Option = { add_on: number; price_override: string; duration_override_minutes: string; is_active: boolean };
@@ -31,18 +32,18 @@ export default function CatalogEditor({ resource, item, addOns, close, saved }: 
     event.preventDefault();
     const fields = new FormData(event.currentTarget);
     const details = {
-      name: String(fields.get("name")).trim(), slug,
+      name: String(fields.get("name")).trim(),
       description: String(fields.get("description")).trim(), is_active: fields.has("active"),
     };
     const price = String(fields.get("price"));
     const duration = Number(fields.get("duration"));
     const payload = packageMode ? {
-      ...details, base_price: price, duration_minutes: duration,
+      ...details, ...serviceDetails(fields), base_price: price, duration_minutes: duration,
       options: options.map(option => ({
         ...option, price_override: option.price_override || null,
         duration_override_minutes: option.duration_override_minutes === "" ? null : Number(option.duration_override_minutes),
       })),
-    } : { ...details, default_price: price, default_duration_minutes: duration };
+    } : { ...details, slug, default_price: price, default_duration_minutes: duration };
     setPending(true);
     setError("");
     try {
@@ -63,10 +64,10 @@ export default function CatalogEditor({ resource, item, addOns, close, saved }: 
         <div className="catalog-fields">
           <label>Name<input name="name" defaultValue={item?.name} required maxLength={120}
             onChange={event => {
-              if (!slugEdited) setSlug(event.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
+              if (!packageMode && !slugEdited) setSlug(event.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
             }} /></label>
-          <label>Slug<input name="slug" value={slug} pattern="[a-z0-9_-]+" maxLength={120} required
-            onChange={event => { setSlugEdited(true); setSlug(event.target.value); }} /></label>
+          {!packageMode && <label>Slug<input name="slug" value={slug} pattern="[a-z0-9_-]+" maxLength={120} required
+            onChange={event => { setSlugEdited(true); setSlug(event.target.value); }} /></label>}
           <label>Price (CAD)<input name="price" type="number" min="0" max="9999999.99" step="0.01" required
             defaultValue={service?.base_price ?? (item && "default_price" in item ? item.default_price : undefined)} /></label>
           <label>Duration (minutes)<input name="duration" type="number" min={packageMode ? 1 : 0} max="2147483647" step="1" required
@@ -74,6 +75,7 @@ export default function CatalogEditor({ resource, item, addOns, close, saved }: 
           <label className="catalog-full">Description<textarea name="description" defaultValue={item?.description} maxLength={2000} rows={3} /></label>
         </div>
         <label className="catalog-check"><input type="checkbox" name="active" defaultChecked={item?.is_active ?? true} />Active</label>
+        {packageMode && <ServiceDetailFields service={service} />}
         {packageMode && <div className="catalog-options">
           <h3>Package add-ons</h3>
           <p>Leave overrides blank to use the add-on’s defaults.</p>

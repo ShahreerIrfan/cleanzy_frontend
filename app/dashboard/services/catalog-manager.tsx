@@ -43,7 +43,7 @@ export default function CatalogManager({ services, addOns, canEdit }: {
               <tr key={item.id}>
                 <th scope="row">{item.name}</th>
                 <td>{formatPrice("base_price" in item ? item.base_price : item.default_price)}</td>
-                <td>{"duration_minutes" in item ? item.duration_minutes : item.default_duration_minutes} min</td>
+                <td>{"duration_minutes" in item ? (item.duration_max_minutes && item.duration_max_minutes !== item.duration_minutes ? `${item.duration_minutes}–${item.duration_max_minutes}` : item.duration_minutes) : item.default_duration_minutes} min</td>
                 {"options" in item && <td>{item.options.length}</td>}
                 <td><span className="catalog-status" data-active={item.is_active}>{item.is_active ? "Active" : "Inactive"}</span></td>
                 {canEdit && <td><button type="button" className="dash-link" aria-label={`Edit ${item.name}`}

@@ -39,3 +39,7 @@
 .catalog-option { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--dash-line); border-radius: 6px; }
 .catalog-option legend { padding-inline: 4px; }
 @media (max-width: 540px) { .catalog-fields { grid-template-columns: minmax(0, 1fr); } }
+
+.catalog-categories legend { font-size: .875rem; font-weight: 650; }
+.catalog-fields .catalog-categories .catalog-check { display: flex; margin: 5px 0; }
+.catalog-fields .catalog-categories input[type="checkbox"] { width: 1rem; min-height: 0; }

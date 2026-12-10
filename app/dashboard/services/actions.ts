@@ -21,7 +21,7 @@ export async function saveCatalogItem(resource: Resource, id: number | null, pay
     });
     if (response.status === 401) return { error: "Your session has expired. Reload this page to continue." };
     if (response.status === 403) return { error: "Your role cannot edit the catalog." };
-    if (response.status === 400) return { error: "Check the values and use a unique slug. Each add-on can be attached once." };
+    if (response.status === 400) return { error: "Check the values, duration range and checklist entries. Each add-on can be attached once." };
     if (!response.ok) return { error: "The catalog item could not be saved. Try again." };
   } catch {
     return { error: "The catalog is temporarily unavailable. Try again." };

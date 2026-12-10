@@ -17,7 +17,18 @@ export type ServiceOption = {
   effective_price: string;
   effective_duration_minutes: number;
 };
-export type Service = CatalogItem & { base_price: string; duration_minutes: number; options: ServiceOption[] };
+export type Service = CatalogItem & {
+  base_price: string;
+  duration_minutes: number;
+  duration_max_minutes: number | null;
+  options: ServiceOption[];
+  summary: string;
+  image_url: string;
+  image_alt: string;
+  categories: string[];
+  checklist: { title: string; items: string[] }[];
+  exclusions: string[];
+};
 export type Resource = "services" | "add-ons";
 
 const currency = new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" });
