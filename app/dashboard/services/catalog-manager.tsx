@@ -97,7 +97,7 @@ export default function CatalogManager({ services, addOns, categories, canEdit, 
                 {items.map((item, index) => {
                   const service = "options" in item ? item : null;
                   const category = categories.find(entry => entry.id === service?.category);
-                  const image = service?.image_url || service?.gallery?.[0]?.url;
+                  const image = service?.image_url;
                   const active = item.is_active && category?.is_active !== false;
                   return <tr key={item.id}>
                     {service && <td>{index + 1}</td>}
