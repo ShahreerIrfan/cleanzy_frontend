@@ -2,12 +2,13 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cookieNames, djangoRequest, isPortalRole, roles } from "../../auth-session";
 import SessionButton from "../../sign-in/session-button";
+import CatalogPanel from "../services/catalog-panel";
 import DashboardLayout from "./dashboard-layout";
 import type { OverviewCounts } from "./dashboard-overview";
 
 const unavailable = <p className="dash-session-state" role="alert">The admin portal is temporarily unavailable. Try again shortly.</p>;
 
-export default async function DashboardSession({ section = "overview" }: { section?: "overview" | "bookings" }) {
+export default async function DashboardSession({ section = "overview" }: { section?: "overview" | "bookings" | "services" }) {
   const session = await cookies();
   const access = session.get(cookieNames.access)?.value;
   const canRefresh = session.has(cookieNames.refresh);
@@ -51,5 +52,7 @@ export default async function DashboardSession({ section = "overview" }: { secti
 
   const displayName = [user.first_name, user.last_name].filter(Boolean).join(" ") || "Admin";
   return <DashboardLayout email={user.email} role={roles[role]} displayName={displayName}
-    counts={counts} section={section} date={new Date().toISOString()} />;
+    counts={counts} section={section} date={new Date().toISOString()}>
+    {section === "services" && access && <CatalogPanel access={access} canEdit={role === "SUPER_ADMIN"} />}
+  </DashboardLayout>;
 }

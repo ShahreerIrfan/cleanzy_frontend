@@ -7,6 +7,7 @@ import DashboardIcon from "./dashboard-icon";
 const destinations = [
   { title: "Admin Dashboard", href: "/dashboard" },
   { title: "Bookings", href: "/dashboard/bookings" },
+  { title: "Services & Pricing", href: "/dashboard/services" },
   { title: "Customers & Cleaners Metrics", href: "/dashboard#key-metrics" },
   { title: "Revenue Overview", href: "/dashboard#revenue" },
   { title: "Bookings Status", href: "/dashboard#booking-status" },

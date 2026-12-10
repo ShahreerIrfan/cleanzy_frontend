@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import DashboardSidebar from "./dashboard-sidebar";
 import DashboardHeader from "./dashboard-header";
 import DashboardOverview, { type OverviewCounts } from "./dashboard-overview";
@@ -15,12 +15,13 @@ function subscribe(callback: () => void) {
 function isNarrow() { return window.matchMedia(narrowLayout).matches; }
 function serverLayout() { return false; }
 
-export default function DashboardLayout({ email, role, displayName, counts, section, date }: {
+export default function DashboardLayout({ email, role, displayName, counts, section, date, children }: {
   email?: string;
   role: string;
   displayName: string;
   counts: OverviewCounts | null;
-  section: "overview" | "bookings";
+  section: "overview" | "bookings" | "services";
+  children?: ReactNode;
   date: string;
 }) {
   const narrow = useSyncExternalStore(subscribe, isNarrow, serverLayout);
@@ -59,7 +60,7 @@ export default function DashboardLayout({ email, role, displayName, counts, sect
         <DashboardHeader email={email} role={role} displayName={displayName} toggle={toggle}
           navigationId={narrow ? "dashboard-navigation-drawer" : "dashboard-navigation"} expanded={narrow ? drawer : !collapsed} />
         <main className="dash-content">
-          {section === "overview" ? <DashboardOverview counts={counts} displayName={displayName} date={date} /> : (
+          {section === "overview" ? <DashboardOverview counts={counts} displayName={displayName} date={date} /> : section === "services" ? children : (
             <>
               <div className="dash-intro"><div><h1>Bookings</h1><p>Cleaning bookings in Toronto.</p></div></div>
               <RecentBookings all />

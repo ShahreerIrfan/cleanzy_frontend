@@ -7,12 +7,12 @@ const navigation: { title: string; icon: IconName; href?: string }[] = [
   { title: "Bookings", icon: "calendar", href: "/dashboard/bookings" },
   { title: "Customers", icon: "users" },
   { title: "Cleaners", icon: "user" },
-  { title: "Services", icon: "services" },
+  { title: "Services", icon: "services", href: "/dashboard/services" },
   { title: "Payments", icon: "payments" },
   { title: "Reports", icon: "reports" },
 ];
 
-export default function DashboardSidebar({ section, close }: { section: "overview" | "bookings"; close?: () => void }) {
+export default function DashboardSidebar({ section, close }: { section: "overview" | "bookings" | "services"; close?: () => void }) {
   return (
     <aside className="dash-sidebar">
       <Link href="/dashboard" className="dash-brand" onClick={close} aria-label="Cleenzy dashboard">
@@ -24,7 +24,7 @@ export default function DashboardSidebar({ section, close }: { section: "overvie
       <nav aria-label="Admin navigation">
         <p>Main</p>
         <ul>{navigation.map(({ title, icon, href }) => {
-          const active = (section === "overview" && title === "Dashboard") || (section === "bookings" && title === "Bookings");
+          const active = (section === "overview" && title === "Dashboard") || (section === "bookings" && title === "Bookings") || (section === "services" && title === "Services");
           const content = <><DashboardIcon name={icon} />{title}</>;
           return <li key={title}>{href
             ? <Link href={href} className="dash-nav-item" aria-current={active ? "page" : undefined} onClick={close}>{content}</Link>
