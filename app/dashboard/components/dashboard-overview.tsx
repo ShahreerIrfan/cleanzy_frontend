@@ -2,11 +2,14 @@ import { useState } from "react";
 import DashboardIcon from "./dashboard-icon";
 import Metrics from "./dashboard-panels";
 import RevenueChart from "./revenue-chart";
-import BookingsStatus from "./bookings-status";
-import RecentBookings from "./recent-bookings";
+import BookingsStatus, { type StatusCounts } from "./bookings-status";
+import RecentBookings, { type RecentBooking } from "./recent-bookings";
 import TopCleaners from "./top-cleaners";
 
-export type OverviewCounts = { customers: number; active_cleaners: number };
+export type OverviewCounts = {
+  customers: number; active_cleaners: number; total_bookings?: number;
+  booking_status?: Record<string, StatusCounts>; recent_bookings?: RecentBooking[];
+};
 
 export default function DashboardOverview({ counts, displayName, date }: {
   counts: OverviewCounts | null; displayName: string; date: string;
@@ -39,9 +42,9 @@ export default function DashboardOverview({ counts, displayName, date }: {
       <Metrics counts={counts} />
       <div className="dash-analytics">
         <RevenueChart days={days} date={date} />
-        <BookingsStatus days={days} />
+        <BookingsStatus days={days} counts={counts?.booking_status?.[days]} />
       </div>
-      <div className="dash-bottom"><RecentBookings /><TopCleaners days={days} /></div>
+      <div className="dash-bottom"><RecentBookings bookings={counts?.recent_bookings} /><TopCleaners days={days} /></div>
     </>
   );
 }

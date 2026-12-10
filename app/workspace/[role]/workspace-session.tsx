@@ -1,6 +1,8 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cookieNames, djangoRequest, workspaceForRole } from "../../auth-session";
+import BookingPanel from "../../booking/booking-panel";
+import "../../booking/booking.css";
 import SessionButton from "../../sign-in/session-button";
 
 export default async function WorkspaceSession({ workspace }: { workspace: "customer" | "cleaner" }) {
@@ -33,6 +35,7 @@ export default async function WorkspaceSession({ workspace }: { workspace: "cust
       <h1>{workspace === "customer" ? "Customer Dashboard" : "Cleaner Dashboard"}</h1>
       <p>{user.email || user.phone_number}</p>
       <SessionButton action="logout" />
+      {access && <BookingPanel access={access} audience={workspace} />}
     </section>
   );
 }

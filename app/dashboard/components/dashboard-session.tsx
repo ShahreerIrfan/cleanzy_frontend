@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cookieNames, djangoRequest, isPortalRole, roles } from "../../auth-session";
 import SessionButton from "../../sign-in/session-button";
+import BookingPanel from "../../booking/booking-panel";
 import CatalogPanel from "../services/catalog-panel";
 import DashboardLayout from "./dashboard-layout";
 import type { OverviewCounts } from "./dashboard-overview";
@@ -42,7 +43,7 @@ export default async function DashboardSession({ section = "overview" }: { secti
       if (overview.ok) {
         const result: Partial<OverviewCounts> = await overview.json();
         if (typeof result.customers === "number" && typeof result.active_cleaners === "number") {
-          counts = { customers: result.customers, active_cleaners: result.active_cleaners };
+          counts = { ...result, customers: result.customers, active_cleaners: result.active_cleaners };
         }
       }
     } catch {
@@ -54,5 +55,6 @@ export default async function DashboardSession({ section = "overview" }: { secti
   return <DashboardLayout email={user.email} role={roles[role]} displayName={displayName}
     counts={counts} section={section} date={new Date().toISOString()}>
     {section === "services" && access && <CatalogPanel access={access} canEdit={role === "SUPER_ADMIN"} />}
+    {section === "bookings" && access && <BookingPanel access={access} audience="admin" role={role} />}
   </DashboardLayout>;
 }

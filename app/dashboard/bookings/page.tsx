@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import DashboardSession from "../components/dashboard-session";
 import "../dashboard.css";
+import "../../booking/booking.css";
 
 export const metadata: Metadata = { title: "Bookings | Cleenzy" };
 

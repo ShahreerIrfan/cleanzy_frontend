@@ -12,7 +12,7 @@ export function PanelHeading({ title, description, children }: { title: string; 
 
 export default function Metrics({ counts }: { counts: OverviewCounts | null }) {
   const metrics: { title: string; value?: number; icon: IconName; context: string }[] = [
-    { title: "Total Bookings", icon: "calendar-check", context: "Booking data unavailable" },
+    { title: "Total Bookings", icon: "calendar-check", value: counts?.total_bookings, context: "Cleaning and moving requests" },
     { title: "Total Customers", icon: "users", value: counts?.customers, context: "Registered customers" },
     { title: "Active Cleaners", icon: "user", value: counts?.active_cleaners, context: "Approved and online" },
     { title: "Revenue", icon: "coins", context: "Payment data unavailable" },

@@ -1,0 +1,32 @@
+.booking-workflow { display: grid; gap: 20px; margin-block: 18px; }
+.booking-workflow h2 { font-size: 1.25rem; font-weight: 750; }
+.booking-workflow h3, .booking-config h3 { font-weight: 700; }
+.booking-form, .booking-card, .booking-config { border: 1px solid #e1e7ed; border-radius: 8px; padding: clamp(13px, 2vw, 21px); }
+.booking-card { margin-top: 10px; }
+.booking-card header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.booking-card p { margin-bottom: 4px; overflow-wrap: anywhere; }
+.booking-card header p { color: #526174; font-size: .875rem; }
+.booking-badge { color: #11662c; background: #ebf8ed; border-radius: 5px; padding: 4px 8px; font-size: .8125rem; }
+.booking-form > fieldset, .booking-fields, .booking-config-columns { display: grid; gap: 12px; min-width: 0; }
+.booking-form > fieldset { margin-top: 10px; }
+.booking-form > fieldset > button { justify-self: start; }
+.booking-fields, .booking-config-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.booking-fields label, .booking-form label:not(.booking-check), .booking-inline-form label { display: grid; gap: 4px; min-width: 0; font-size: .875rem; }
+.booking-form :is(input:not([type=checkbox]), select, textarea), .booking-inline-form :is(input, select) {
+  width: 100%; min-height: 42px; padding: 7px 10px; border: 1px solid #cbd7e2; border-radius: 6px; background: #fff;
+}
+.booking-check { display: flex; align-items: center; gap: 8px; min-height: 30px; }
+.booking-check input { accent-color: #087a2c; }
+.booking-checklist, .booking-addons { border: 1px solid #e0e7eb; border-radius: 6px; padding: 9px; margin-block: 8px; }
+.booking-checklist legend, .booking-addons legend { padding-inline: 5px; font-weight: 650; }
+.booking-actions, .booking-inline-form { display: flex; flex-wrap: wrap; align-items: end; gap: 9px; margin-top: 10px; }
+.booking-actions h2 { margin-right: auto; }
+.booking-secondary { border: 1px solid #cbd7e2; border-radius: 6px; min-height: 40px; padding: 6px 11px; background: white; cursor: pointer; }
+.booking-workflow button:disabled, .booking-config button:disabled { opacity: .6; cursor: default; }
+.booking-error { color: #922b2b; margin-top: 8px; }
+.booking-quote { padding: 10px; background: #eff8f1; border-radius: 6px; }
+.booking-config { margin-top: 16px; }
+.booking-config summary { cursor: pointer; font-weight: 700; }
+.booking-config-columns { margin-block: 12px; }
+.booking-config-columns li { display: flex; justify-content: space-between; gap: 5px; border-bottom: 1px solid #e1e7ed; padding-block: 7px; }
+@media (max-width: 620px) { .booking-fields, .booking-config-columns { grid-template-columns: minmax(0, 1fr); } }

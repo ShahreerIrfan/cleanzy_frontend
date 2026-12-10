@@ -4,7 +4,7 @@ import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import DashboardSidebar from "./dashboard-sidebar";
 import DashboardHeader from "./dashboard-header";
 import DashboardOverview, { type OverviewCounts } from "./dashboard-overview";
-import RecentBookings from "./recent-bookings";
+
 
 const narrowLayout = "(max-width: 1050px)";
 function subscribe(callback: () => void) {
@@ -63,7 +63,7 @@ export default function DashboardLayout({ email, role, displayName, counts, sect
           {section === "overview" ? <DashboardOverview counts={counts} displayName={displayName} date={date} /> : section === "services" ? children : (
             <>
               <div className="dash-intro"><div><h1>Bookings</h1><p>Cleaning bookings in Toronto.</p></div></div>
-              <RecentBookings all />
+              {children}
             </>
           )}
         </main>
