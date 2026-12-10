@@ -2,12 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import SignInIcon from "./sign-in-icon";
 
-const upcomingPages = ["Services", "Pricing", "About Us", "Contact"];
+const upcomingPages = ["Pricing", "About Us", "Contact"];
 
 function HeaderLinks() {
   return (
     <ul className="site-header-links">
       <li><Link href="/">Home</Link></li>
+      <li><Link href="/services">Services</Link></li>
       {upcomingPages.map(label => <li key={label}><span aria-disabled="true">{label}</span></li>)}
     </ul>
   );

@@ -25,6 +25,7 @@ export type Service = CatalogItem & {
   summary: string;
   image_url: string;
   image_alt: string;
+  gallery: { id: number; url: string }[];
   categories: string[];
   category: number | null;
   checklist: { title: string; items: string[] }[];

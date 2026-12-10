@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { saveCatalogItem } from "./actions";
+import GalleryField, { maxUploadBytes } from "./gallery-field";
 import CoverField from "./cover-field";
 import FormSection from "./form-section";
 import ServiceDetailFields, { serviceDetails } from "./service-detail-fields";
@@ -22,6 +23,8 @@ export default function CatalogEditor({ resource, item, addOns, categories, clos
     duration_override_minutes: option.duration_override_minutes?.toString() ?? "", is_active: option.is_active,
   })) ?? []);
   const [selected, setSelected] = useState("");
+  const [gallery, setGallery] = useState<File[]>([]);
+  const [removed, setRemoved] = useState<number[]>([]);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const available = addOns.filter(addOn => !options.some(option => option.add_on === addOn.id));
@@ -40,21 +43,22 @@ export default function CatalogEditor({ resource, item, addOns, categories, clos
     const price = String(fields.get("price"));
     const duration = Number(fields.get("duration"));
     const payload = packageMode ? {
-      ...details, ...serviceDetails(fields), category: fields.get("category") ? Number(fields.get("category")) : null, remove_image: fields.has("remove_image"), base_price: price, duration_minutes: duration,
+      ...details, ...serviceDetails(fields), category: fields.get("category") ? Number(fields.get("category")) : null, remove_image: fields.has("remove_image"), remove_gallery: removed, base_price: price, duration_minutes: duration,
       options: options.map(option => ({
         ...option, price_override: option.price_override || null,
         duration_override_minutes: option.duration_override_minutes === "" ? null : Number(option.duration_override_minutes),
       })),
     } : { ...details, slug, default_price: price, default_duration_minutes: duration };
     const file = fields.get("image");
-    if (file instanceof File && file.size > 4 * 1024 * 1024) {
-      setError("Choose a cover image up to 4 MB.");
+    const cover = file instanceof File && file.size ? file : undefined;
+    if ((cover?.size ?? 0) + gallery.reduce((sum, photo) => sum + photo.size, 0) > maxUploadBytes) {
+      setError("Save up to 4 MB of new images at once. Upload remaining photos in a second edit.");
       return;
     }
     setPending(true);
     setError("");
     try {
-      const result = await saveCatalogItem(resource, item?.id ?? null, payload, file instanceof File && file.size ? file : undefined);
+      const result = await saveCatalogItem(resource, item?.id ?? null, payload, cover, gallery);
       if (result.error) setError(result.error);
       else saved();
     } catch {
@@ -105,6 +109,10 @@ export default function CatalogEditor({ resource, item, addOns, categories, clos
         {packageMode && <>
           <FormSection title="Cover image" description="Upload a photo from your computer." icon="home" tone="mint">
             <CoverField existing={service?.image_url} name={service?.name} />
+          </FormSection>
+          <FormSection title="Image gallery" description="Add up to six photos for the Service Details page." icon="home" tone="teal">
+            <GalleryField existing={service?.gallery} pendingImages={gallery} removed={removed} setImages={setGallery}
+              toggleRemoved={id => setRemoved(current => current.includes(id) ? current.filter(item => item !== id) : [...current, id])} />
           </FormSection>
           <FormSection title="Service checklist" description="Define what the service includes and excludes." icon="calendar-check" tone="blue">
             <ServiceDetailFields service={service} />

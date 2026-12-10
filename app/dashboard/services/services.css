@@ -87,3 +87,29 @@
   .catalog-fields, .catalog-three { grid-template-columns: minmax(0, 1fr); }
   .catalog-fields .catalog-check { margin-top: 0; }
 }
+
+.catalog-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 22px 0 16px; }
+.catalog-stats > div, .catalog-list-filters { padding: 14px; border: 1px solid #dce6ef; border-radius: 11px; background: #fff; }
+.catalog-stats dt { color: #53637a; font-size: .85rem; }
+.catalog-stats dd { color: #0b2545; font-size: 1.55rem; font-weight: 760; }
+.catalog-stats div:nth-child(2) dd { color: #087a2c; }
+.catalog-list-filters { display: grid; grid-template-columns: minmax(170px, 1fr) minmax(140px, 180px) minmax(150px, 235px); gap: 12px; }
+.catalog-list-filters select { width: 100%; }
+.catalog-list-filters .catalog-search { position: relative; }
+.catalog-search img { position: absolute; left: 12px; width: 18px; height: 18px; }
+.catalog-search input { width: 100%; min-height: 43px; padding: 9px 12px 9px 38px; background: #f7f9fb; border: 1px solid #cbd9e6; border-radius: 8px; font-weight: 400; }
+.catalog-service-cell, .catalog-row-actions { display: flex; align-items: center; gap: 12px; }
+.catalog-list-thumb { width: 52px; height: 46px; position: relative; flex: 0 0 auto; display: grid; place-items: center; overflow: hidden; border-radius: 8px; background: #eaf3fa; }
+.catalog-list-thumb > img[alt=""] { object-fit: cover; }
+.catalog-service-name { text-align: left; font-weight: 670; cursor: pointer; }
+.catalog-service-name:hover { color: #087a2c; text-decoration: underline; }
+.catalog-service-cell small { display: block; color: #57697f; font-weight: 450; }
+.catalog-row-actions { white-space: nowrap; }
+.catalog-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 160px)); gap: 12px; margin-top: 14px; }
+.catalog-gallery-preview { position: relative; height: 104px; overflow: hidden; border-radius: 8px; background: #edf4fa; margin-bottom: 5px; }
+.catalog-gallery-preview img { object-fit: cover; }
+.catalog-gallery-preview[data-removed="true"] { opacity: .4; }
+@media (max-width: 700px) {
+  .catalog-stats, .catalog-list-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalog-list-filters .catalog-search { grid-column: 1 / -1; }
+}
