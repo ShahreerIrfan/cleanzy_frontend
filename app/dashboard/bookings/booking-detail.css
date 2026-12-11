@@ -114,6 +114,8 @@
 .bd-form fieldset { gap: 10px; }
 .bd-dialog :is(input, select, textarea) { min-width: 0; width: 100%; border: 1px solid #dce5ec; border-radius: 7px; padding: 8px 10px; background: #fdfefe; }
 .bd-form label, .bd-share { font-weight: 620; }
+.bd-form label.bd-addon { display: flex; align-items: center; gap: 8px; }
+.bd-form .bd-addon input { width: auto; accent-color: #078521; }
 .bd-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 15px; }
 
 @media (max-width: 1100px) {

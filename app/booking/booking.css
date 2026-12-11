@@ -12,7 +12,7 @@
 .booking-form > fieldset > button { justify-self: start; }
 .booking-fields, .booking-config-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .booking-fields label, .booking-form label:not(.booking-check), .booking-inline-form label { display: grid; gap: 4px; min-width: 0; font-size: .875rem; }
-.booking-form :is(input:not([type=checkbox]), select, textarea), .booking-inline-form :is(input, select) {
+.booking-form :is(input:not([type=checkbox]), select, textarea), .booking-inline-form :is(input, select, textarea) {
   width: 100%; min-height: 42px; padding: 7px 10px; border: 1px solid #cbd7e2; border-radius: 6px; background: #fff;
 }
 .booking-check { display: flex; align-items: center; gap: 8px; min-height: 30px; }

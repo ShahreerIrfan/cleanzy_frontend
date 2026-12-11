@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { bookingHistory, refreshBookings, setAvailability, updateBooking } from "./actions";
 import CustomerForm from "./customer-form";
+import BookingInbox from "./booking-inbox";
 import CleanerSchedule from "./cleaner-schedule";
 import { appointment, money, type AvailabilitySchedule, type Booking, type BookingHistory, type Package } from "./types";
 
@@ -229,6 +230,7 @@ export default function BookingList({ initial, audience, packages = [], availabi
   const offers = bookings.filter(item => item.status === "offered" && item.offer_status === "pending");
   return (
     <div className="booking-workflow">
+      <BookingInbox />
       {audience === "customer" && <CustomerForm packages={packages} submitted={reload} />}
       {audience === "cleaner" && availability && <div className="booking-actions">
         <button className="booking-secondary" type="button" aria-pressed={online} disabled={saving} onClick={async () => {

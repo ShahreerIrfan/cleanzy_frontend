@@ -13,7 +13,16 @@ export type Booking = {
   candidate_ids?: number[]; provider_name?: string | null; assigned_provider?: number | null; help_requested_at?: string | null;
   offer_status?: string; service_id?: number;
   offers?: { provider_id: number; name: string; status: string; eligible: boolean; responded_at: string | null }[];
+  manual_candidates?: { id: number; name: string }[];
+  status_options?: { value: string; label: string }[];
+  finance?: BookingFinance;
+  variant_id?: number; add_on_ids?: number[]; destination_zone?: string; distance_km?: string | null;
 };
+export type BookingFinance = {
+  tax: string | null; total: string | null; paid: string; refunded: string; paid_out: string;
+  transactions: { kind: string; amount: string; reference: string; at: string }[];
+};
+export type BookingMessage = { id: number; booking: string; body: string; at: string; read_at: string | null; sender: string; recipient: string; can_reply: boolean };
 export type QueueTab = "attention" | "all" | "today" | "in_progress";
 export type BookingQueue = { items: Booking[]; page: number; pages: number; total: number; counts: Record<QueueTab, number> };
 export type BookingHistory = {

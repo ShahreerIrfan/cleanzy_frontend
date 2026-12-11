@@ -2,7 +2,7 @@
 
 import { cookies, headers } from "next/headers";
 import { appOrigin, cookieNames, djangoRequest } from "../auth-session";
-import type { AvailabilitySchedule, Booking, BookingHistory, BookingQueue, Quote } from "./types";
+import type { AvailabilitySchedule, Booking, BookingHistory, BookingMessage, BookingQueue, Package, Quote } from "./types";
 
 type Result<T> = { data: T; error?: never } | { error: string; data?: never };
 
@@ -44,6 +44,19 @@ export async function bookingHistory(id: string) {
 export async function refreshBookingDetails(id: string) {
   if (typeof id !== "string" || !/^[a-f0-9-]{36}$/i.test(id)) return { error: "Invalid booking." };
   return request<Booking>(`/api/admin/bookings/${id}/`);
+}
+export async function bookingPackages() {
+  return request<Package[]>("/api/booking-catalog/");
+}
+export async function bookingMessages(id: string) {
+  if (typeof id !== "string" || !/^[a-f0-9-]{36}$/i.test(id)) return { error: "Invalid booking." };
+  return request<BookingMessage[]>(`/api/admin/bookings/${id}/messages/`);
+}
+export async function bookingInbox(markRead = false) {
+  return request<BookingMessage[]>("/api/bookings/inbox/", markRead ? { read_all: true } : undefined);
+}
+export async function replyToBookingMessage(id: number, body: string) {
+  return request<BookingMessage[]>("/api/bookings/inbox/", { reply_to: id, body });
 }
 export async function saveAvailabilityWindows(windows: AvailabilitySchedule["windows"]) {
   return request<AvailabilitySchedule>("/api/provider/availability/windows/", { windows });
