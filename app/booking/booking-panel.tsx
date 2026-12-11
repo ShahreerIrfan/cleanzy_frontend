@@ -1,5 +1,6 @@
 import { djangoRequest } from "../auth-session";
 import AdminBookingQueue from "../dashboard/bookings/booking-queue";
+import { bookingListParams } from "../dashboard/bookings/booking-visuals";
 import BookingList from "./booking-list";
 import DispatchSettings from "./dispatch-settings";
 import type { AvailabilitySchedule, Booking, BookingQueue, Package, Provider, Variant } from "./types";
@@ -19,17 +20,14 @@ export default async function BookingPanel({ access, audience, role }: {
   access: string; audience: "customer" | "cleaner" | "admin"; role?: string;
 }) {
   if (audience === "admin") {
-    const [initial, providers, variants, services] = await Promise.all([
-      load<BookingQueue>("/api/admin/bookings/?queue=attention", access), load<Provider[]>("/api/admin/providers/", access),
-      load<Variant[]>("/api/admin/variants/", access),
+    const [initial, providers, services] = await Promise.all([
+      load<BookingQueue>(`/api/admin/bookings/?${new URLSearchParams(bookingListParams)}`, access),
+      load<Provider[]>("/api/admin/providers/", access),
       load<{ id: number; name: string; is_active: boolean }[]>("/api/admin/services/", access),
     ]);
-    if (!initial || !providers || !variants || !services) return unavailable;
-    return <>
-      <AdminBookingQueue initial={initial} providers={providers} services={services}
-        canManage={role === "SUPER_ADMIN" || role === "OPERATIONS"} />
-      <DispatchSettings variants={variants} providers={providers} services={services} canEdit={role === "SUPER_ADMIN"} />
-    </>;
+    if (!initial || !providers || !services) return unavailable;
+    return <AdminBookingQueue initial={initial} providers={providers} services={services}
+      canManage={role === "SUPER_ADMIN" || role === "OPERATIONS"} />;
   }
   const bookings = load<Booking[]>("/api/bookings/", access);
   if (audience === "customer") {
@@ -43,4 +41,14 @@ export default async function BookingPanel({ access, audience, role }: {
   ]);
   if (!initial || !availability) return unavailable;
   return <BookingList initial={initial} availability={availability} schedule={schedule ?? undefined} audience={audience} />;
+}
+
+export async function BookingSettingsPanel({ access, canEdit }: { access: string; canEdit: boolean }) {
+  const [providers, variants, services] = await Promise.all([
+    load<Provider[]>("/api/admin/providers/", access),
+    load<Variant[]>("/api/admin/variants/", access),
+    load<{ id: number; name: string; is_active: boolean }[]>("/api/admin/services/", access),
+  ]);
+  if (!providers || !variants || !services) return unavailable;
+  return <DispatchSettings variants={variants} providers={providers} services={services} canEdit={canEdit} />;
 }

@@ -13,7 +13,7 @@ export type Booking = {
   offer_status?: string; service_id?: number;
   offers?: { provider_id: number; name: string; status: string; eligible: boolean; responded_at: string | null }[];
 };
-export type QueueTab = "attention" | "all" | "today";
+export type QueueTab = "attention" | "all" | "today" | "in_progress";
 export type BookingQueue = { items: Booking[]; page: number; pages: number; total: number; counts: Record<QueueTab, number> };
 export type BookingHistory = {
   events: { id: number; type: string; status: string; actor: string | null; reason: string; at: string }[];

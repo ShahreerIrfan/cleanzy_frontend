@@ -2,13 +2,14 @@ import SessionButton from "../../sign-in/session-button";
 import DashboardIcon from "./dashboard-icon";
 import DashboardSearch from "./dashboard-search";
 
-export default function DashboardHeader({ email, role, displayName, expanded, navigationId, toggle }: {
+export default function DashboardHeader({ email, role, displayName, expanded, navigationId, toggle, bookingList }: {
   email?: string;
   role: string;
   displayName: string;
   expanded: boolean;
   navigationId: string;
   toggle: () => void;
+  bookingList?: boolean;
 }) {
   const initials = displayName.trim().split(/\s+/).slice(0, 2).map(part => part.charAt(0)).join("").toUpperCase();
   return (
@@ -20,7 +21,7 @@ export default function DashboardHeader({ email, role, displayName, expanded, na
           <summary className="dash-control"><DashboardIcon name="map-pin" />Toronto, ON<DashboardIcon name="chevron-down" /></summary>
           <div className="dash-popover" role="status">Toronto, ON · Current location</div>
         </details>
-        <DashboardSearch />
+        <DashboardSearch placeholder={bookingList ? "Search anything…" : undefined} />
         <details className="dash-dropdown dash-notifications">
           <summary className="dash-icon-button" aria-label="Notifications"><DashboardIcon name="bell" /></summary>
           <div className="dash-popover" role="status">No notifications available.</div>

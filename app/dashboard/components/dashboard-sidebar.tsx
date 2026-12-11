@@ -30,7 +30,7 @@ export default function DashboardSidebar({ section, catalogView, close }: { sect
               { label: "All Services", href: "/dashboard/services", key: "all" },
               { label: "Service Categories", href: "/dashboard/services/categories", key: "categories" },
               { label: "Add-ons", href: "/dashboard/services/add-ons", key: "add-ons" },
-              { label: "Packages & Pricing", href: "/dashboard/bookings#package-settings", key: "packages" },
+              { label: "Packages & Pricing", href: "/dashboard/bookings/settings", key: "packages" },
             ];
             return (
               <li key={title}><details className="dash-service-nav" open={section === "services"}>

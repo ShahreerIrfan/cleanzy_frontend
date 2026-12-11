@@ -41,6 +41,10 @@ export async function bookingHistory(id: string) {
   if (typeof id !== "string" || !/^[a-f0-9-]{36}$/i.test(id)) return { error: "Invalid booking." };
   return request<BookingHistory>(`/api/admin/bookings/${id}/history/`);
 }
+export async function refreshBookingDetails(id: string) {
+  if (typeof id !== "string" || !/^[a-f0-9-]{36}$/i.test(id)) return { error: "Invalid booking." };
+  return request<Booking>(`/api/admin/bookings/${id}/`);
+}
 export async function saveAvailabilityWindows(windows: AvailabilitySchedule["windows"]) {
   return request<AvailabilitySchedule>("/api/provider/availability/windows/", { windows });
 }

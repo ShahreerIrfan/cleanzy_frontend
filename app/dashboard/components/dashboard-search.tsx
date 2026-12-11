@@ -14,7 +14,7 @@ const destinations = [
   { title: "Top Cleaners", href: "/dashboard#top-cleaners" },
 ];
 
-export default function DashboardSearch() {
+export default function DashboardSearch({ placeholder = "Search dashboard..." }: { placeholder?: string }) {
   const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -42,7 +42,7 @@ export default function DashboardSearch() {
     }}>
       <div className="dash-control">
         <DashboardIcon name="search" />
-        <input ref={input} type="search" aria-label="Search dashboard sections" placeholder="Search dashboard..."
+        <input ref={input} type="search" aria-label="Search dashboard sections" placeholder={placeholder}
           value={query} onChange={event => { setQuery(event.target.value); setOpen(true); }} onFocus={() => setOpen(true)} onClick={() => setOpen(true)} />
         <kbd aria-hidden="true">⌘ K</kbd>
       </div>

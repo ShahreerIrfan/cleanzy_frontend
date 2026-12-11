@@ -64,7 +64,7 @@ export function BookingCard({ item, audience, canManage, changed }: {
   };
 
   return (
-    <article className="booking-card">
+    <article className="booking-card" id={admin ? "booking-management" : undefined}>
       <header><div><h3>{item.package_name}</h3><p>{appointment(item.scheduled_at)} · {item.zone}{item.emergency && " · Emergency"}</p></div>
         <span className="booking-badge">{item.status_label}</span></header>
       {admin && <p className="booking-reference">Booking <code>{item.id}</code></p>}

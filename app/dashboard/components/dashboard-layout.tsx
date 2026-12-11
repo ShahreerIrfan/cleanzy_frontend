@@ -16,7 +16,7 @@ function subscribe(callback: () => void) {
 function isNarrow() { return window.matchMedia(narrowLayout).matches; }
 function serverLayout() { return false; }
 
-export default function DashboardLayout({ email, role, displayName, counts, section, catalogView, date, children }: {
+export default function DashboardLayout({ email, role, displayName, counts, section, catalogView, date, children, bookingList }: {
   email?: string;
   role: string;
   displayName: string;
@@ -25,6 +25,7 @@ export default function DashboardLayout({ email, role, displayName, counts, sect
   catalogView: CatalogView;
   children?: ReactNode;
   date: string;
+  bookingList?: boolean;
 }) {
   const narrow = useSyncExternalStore(subscribe, isNarrow, serverLayout);
   const [collapsed, setCollapsed] = useState(false);
@@ -48,7 +49,7 @@ export default function DashboardLayout({ email, role, displayName, counts, sect
   }
 
   return (
-    <div className={"dash-layout" + (collapsed ? " dash-layout-collapsed" : "")}>
+    <div className={"dash-layout" + (collapsed ? " dash-layout-collapsed" : "") + (bookingList ? " dash-bookings-list" : "")}>
       <div id="dashboard-navigation" className="dash-desktop-sidebar" hidden={collapsed}>
         <DashboardSidebar section={section} catalogView={catalogView} />
       </div>
@@ -60,14 +61,10 @@ export default function DashboardLayout({ email, role, displayName, counts, sect
       )}
       <div className="dash-main">
         <DashboardHeader email={email} role={role} displayName={displayName} toggle={toggle}
-          navigationId={narrow ? "dashboard-navigation-drawer" : "dashboard-navigation"} expanded={narrow ? drawer : !collapsed} />
+          navigationId={narrow ? "dashboard-navigation-drawer" : "dashboard-navigation"} expanded={narrow ? drawer : !collapsed}
+          bookingList={bookingList} />
         <main className="dash-content">
-          {section === "overview" ? <DashboardOverview counts={counts} displayName={displayName} date={date} /> : section === "bookings" ? (
-            <>
-              <div className="dash-intro"><div><h1>Bookings</h1><p>Cleaning bookings in Toronto.</p></div></div>
-              {children}
-            </>
-          ) : children}
+          {section === "overview" ? <DashboardOverview counts={counts} displayName={displayName} date={date} /> : children}
         </main>
       </div>
     </div>

@@ -1,0 +1,19 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import DashboardSession from "../../components/dashboard-session";
+import "../../dashboard.css";
+import "../../../booking/booking.css";
+import "../bookings-design.css";
+
+export const metadata: Metadata = { title: "Booking details | Cleenzy" };
+
+async function BookingContent({ params }: Pick<PageProps<"/dashboard/bookings/[bookingId]">, "params">) {
+  const { bookingId } = await params;
+  return <DashboardSession section="bookings" bookingId={bookingId} />;
+}
+
+export default function BookingPage({ params }: PageProps<"/dashboard/bookings/[bookingId]">) {
+  return <Suspense fallback={<p className="dash-session-state" role="status">Loading booking…</p>}>
+    <BookingContent params={params} />
+  </Suspense>;
+}

@@ -1,8 +1,11 @@
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import Link from "next/link";
 import { cookieNames, djangoRequest, isPortalRole, roles } from "../../auth-session";
 import SessionButton from "../../sign-in/session-button";
-import BookingPanel from "../../booking/booking-panel";
+import BookingPanel, { BookingSettingsPanel } from "../../booking/booking-panel";
+import type { Booking } from "../../booking/types";
+import BookingDetail from "../bookings/booking-detail";
 import CleanerPanel from "../cleaners/cleaner-panel";
 import type { CatalogView } from "../services/types";
 import CatalogPanel from "../services/catalog-panel";
@@ -11,7 +14,10 @@ import type { OverviewCounts } from "./dashboard-overview";
 
 const unavailable = <p className="dash-session-state" role="alert">The admin portal is temporarily unavailable. Try again shortly.</p>;
 
-export default async function DashboardSession({ section = "overview", catalogView = "all" }: { section?: "overview" | "bookings" | "services" | "cleaners"; catalogView?: CatalogView }) {
+export default async function DashboardSession({ section = "overview", catalogView = "all", bookingId, bookingSettings }: {
+  section?: "overview" | "bookings" | "services" | "cleaners"; catalogView?: CatalogView;
+  bookingId?: string; bookingSettings?: boolean;
+}) {
   const session = await cookies();
   const access = session.get(cookieNames.access)?.value;
   const canRefresh = session.has(cookieNames.refresh);
@@ -54,10 +60,28 @@ export default async function DashboardSession({ section = "overview", catalogVi
   }
 
   const displayName = [user.first_name, user.last_name].filter(Boolean).join(" ") || "Admin";
+  const canManageBookings = role === "SUPER_ADMIN" || role === "OPERATIONS";
+  let booking: Booking | undefined;
+  if (bookingId && access) {
+    if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(bookingId)) notFound();
+    let bookingResponse: Response | undefined;
+    try { bookingResponse = await djangoRequest(`/api/admin/bookings/${bookingId}/`, { access }); }
+    catch { /* Render the availability fallback below. */ }
+    if (bookingResponse?.status === 404) notFound();
+    if (bookingResponse?.ok) booking = await bookingResponse.json() as Booking;
+  }
   return <DashboardLayout email={user.email} role={roles[role]} displayName={displayName}
-    counts={counts} section={section} catalogView={catalogView} date={new Date().toISOString()}>
+    counts={counts} section={section} catalogView={catalogView} date={new Date().toISOString()}
+    bookingList={section === "bookings" && !bookingId && !bookingSettings}>
     {section === "services" && access && <CatalogPanel access={access} canEdit={role === "SUPER_ADMIN"} view={catalogView} />}
-    {section === "bookings" && access && <BookingPanel access={access} audience="admin" role={role} />}
+    {section === "bookings" && access && (bookingId ? booking
+      ? <BookingDetail initial={booking} canManage={canManageBookings} />
+      : unavailable
+      : bookingSettings ? <section className="bk-detail">
+        <Link className="bk-back" href="/dashboard/bookings">All bookings</Link>
+        <div className="dash-intro"><h1>Booking settings</h1></div>
+        <BookingSettingsPanel access={access} canEdit={role === "SUPER_ADMIN"} />
+      </section> : <BookingPanel access={access} audience="admin" role={role} />)}
     {section === "cleaners" && access && <CleanerPanel access={access} canReview={role === "SUPER_ADMIN" || role === "OPERATIONS"} />}
   </DashboardLayout>;
 }
