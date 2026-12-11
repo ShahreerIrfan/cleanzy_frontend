@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
-export default function SessionButton({ action }: { action: "refresh" | "logout" }) {
+export default function SessionButton({ action, fallback }: { action: "refresh" | "logout"; fallback?: ReactNode }) {
   const [error, setError] = useState("");
   const [pending, setPending] = useState(action === "refresh");
   const request = useRef<Promise<void> | null>(null);
@@ -17,8 +17,8 @@ export default function SessionButton({ action }: { action: "refresh" | "logout"
         body: "{}",
       });
       if (response.ok || response.status === 401) {
-        const result = await response.json();
-        window.location.replace(action === "refresh" && response.ok ? result.destination : "/");
+        if (action === "refresh" && response.ok) window.location.reload();
+        else window.location.replace("/");
         return;
       }
       const result = await response.json();
@@ -35,9 +35,9 @@ export default function SessionButton({ action }: { action: "refresh" | "logout"
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [action]);
 
-  if (action === "refresh" && pending) return <p role="status">Restoring your session…</p>;
+  if (action === "refresh" && pending) return fallback ?? <p role="status">Restoring your session…</p>;
 
-  return (
+  const controls = (
     <>
       <button className="dashboard-action" type="button" disabled={pending} onClick={updateSession}>
         {action === "refresh" ? "Retry" : pending ? "Signing out…" : "Sign out"}
@@ -45,4 +45,5 @@ export default function SessionButton({ action }: { action: "refresh" | "logout"
       {error && <p role="alert">{error}</p>}
     </>
   );
+  return action === "refresh" && fallback ? <div className="dash-session-state">{controls}</div> : controls;
 }

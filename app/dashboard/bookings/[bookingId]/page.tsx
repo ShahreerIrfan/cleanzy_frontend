@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import DashboardSession from "../../components/dashboard-session";
+import DashboardSkeleton from "../../components/dashboard-skeleton";
 import "../../dashboard.css";
 import "../../../booking/booking.css";
 import "../bookings-design.css";
@@ -14,7 +15,7 @@ async function BookingContent({ params }: Pick<PageProps<"/dashboard/bookings/[b
 }
 
 export default function BookingPage({ params }: PageProps<"/dashboard/bookings/[bookingId]">) {
-  return <Suspense fallback={<p className="dash-session-state" role="status">Loading booking…</p>}>
+  return <Suspense fallback={<DashboardSkeleton />}>
     <BookingContent params={params} />
   </Suspense>;
 }

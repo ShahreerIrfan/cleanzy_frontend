@@ -66,18 +66,18 @@ export function authResponse(body: object, status = 200, headers?: HeadersInit) 
   return NextResponse.json(body, { status, headers: resultHeaders });
 }
 
-export function setChallenge(response: NextResponse, challengeId: string, remember: boolean) {
-  response.cookies.set(cookieNames.challenge, pack(challengeId, remember), { ...cookieOptions, maxAge: 300 });
+export function setChallenge(response: NextResponse, challengeId: string) {
+  response.cookies.set(cookieNames.challenge, `1:${challengeId}`, { ...cookieOptions, maxAge: 300 });
 }
 
-export function setSession(response: NextResponse, access: string, refresh: string, remember: boolean) {
+export function setSession(response: NextResponse, access: string, refresh: string) {
   response.cookies.set(cookieNames.access, access, {
     ...cookieOptions,
-    maxAge: remember ? 15 * 60 : undefined,
+    maxAge: 15 * 60,
   });
-  response.cookies.set(cookieNames.refresh, pack(refresh, remember), {
+  response.cookies.set(cookieNames.refresh, `1:${refresh}`, {
     ...cookieOptions,
-    maxAge: remember ? 7 * 24 * 60 * 60 : undefined,
+    maxAge: 365 * 24 * 60 * 60,
   });
 }
 
@@ -85,11 +85,7 @@ export function clearCookie(response: NextResponse, name: string) {
   response.cookies.set(name, "", { ...cookieOptions, maxAge: 0 });
 }
 
-function pack(value: string, remember: boolean) {
-  return (remember ? "1:" : "0:") + value;
-}
-
 export function readPackedCookie(value: string | undefined) {
   if (!value || !/^[01]:./.test(value)) return null;
-  return { value: value.slice(2), remember: value.startsWith("1:") };
+  return { value: value.slice(2) };
 }

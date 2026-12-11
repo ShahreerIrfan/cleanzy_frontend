@@ -1,12 +1,13 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import DashboardSession from "../../components/dashboard-session";
+import DashboardSkeleton from "../../components/dashboard-skeleton";
 import "../../dashboard.css";
 import "../services.css";
 
 export default function ServiceSubpage({ params }: PageProps<"/dashboard/services/[view]">) {
   return (
-    <Suspense fallback={<p className="dash-session-state" role="status">Loading catalog…</p>}>
+    <Suspense fallback={<DashboardSkeleton />}>
       <CatalogRoute params={params} />
     </Suspense>
   );

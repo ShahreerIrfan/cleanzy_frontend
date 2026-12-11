@@ -24,7 +24,7 @@ export default function SignInForm({ phoneEnabled = false }: { phoneEnabled?: bo
     setResetHelp(false);
 
     const fields = new FormData(event.currentTarget);
-    const remember = fields.get("remember") === "on";
+    const remember = true;
     const body = verification ? { code: fields.get("code") } : phoneSignIn ? {
       phone_number: String(fields.get("phone") ?? "").trim(),
       remember,
@@ -72,12 +72,10 @@ export default function SignInForm({ phoneEnabled = false }: { phoneEnabled?: bo
         {verification ? <VerificationFields disabled={pending} /> : phoneSignIn ? <label className="sign-in-phone">
           Mobile phone<input name="phone" type="tel" autoComplete="tel" pattern={"(?:\\+1)?[2-9][0-9]{9}"} maxLength={12} placeholder="+14165550100" required disabled={pending} />
         </label> : <CredentialFields disabled={pending} />}
-        {!verification && (
+        {!verification && !phoneSignIn && (
           <div className="sign-in-options">
-            <label><input type="checkbox" name="remember" disabled={pending} />Remember me</label>
-            {!phoneSignIn && <button className="sign-in-link" type="button" disabled={pending} aria-expanded={resetHelp}
+            <button className="sign-in-link" type="button" disabled={pending} aria-expanded={resetHelp}
               onClick={() => setResetHelp(value => !value)}>Forgot password?</button>
-            }
           </div>
         )}
         {resetHelp && <p className="sign-in-help" role="status">Contact your Cleenzy account administrator to reset your password.</p>}

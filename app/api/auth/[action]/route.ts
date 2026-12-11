@@ -111,7 +111,6 @@ export async function POST(request: NextRequest, context: RouteContext<"/api/aut
   if (body instanceof Response) return body;
 
   let payload: Record<string, unknown>;
-  let remember = false;
   if (action === "login") {
     const { email, phone_number: phone, password, remember: rememberDevice } = body;
     const hasEmail = typeof email === "string" && email.length <= 254;
@@ -124,7 +123,6 @@ export async function POST(request: NextRequest, context: RouteContext<"/api/aut
       return invalidRequest();
     }
     payload = hasEmail ? { email, password } : sms ? { phone_number: phone } : { phone_number: phone, password };
-    remember = rememberDevice;
   } else if (action === "verify") {
     if (Object.keys(body).length !== 1 || typeof body.code !== "string" || !/^[0-9]{6}$/.test(body.code)) {
       return invalidRequest();
@@ -132,7 +130,6 @@ export async function POST(request: NextRequest, context: RouteContext<"/api/aut
     const challenge = readPackedCookie(request.cookies.get(cookieNames.challenge)?.value);
     if (!challenge) return authResponse({ error: "Verification expired. Please sign in again." }, 401);
     payload = { challenge_id: challenge.value, code: body.code };
-    remember = challenge.remember;
   } else {
     if (Object.keys(body).length !== 0) return invalidRequest();
     const refresh = readPackedCookie(request.cookies.get(cookieNames.refresh)?.value);
@@ -140,7 +137,6 @@ export async function POST(request: NextRequest, context: RouteContext<"/api/aut
       return authResponse({ error: "Your session has expired. Please sign in again." }, 401);
     }
     payload = refresh ? { refresh: refresh.value } : {};
-    remember = refresh?.remember ?? false;
   }
 
   try {
@@ -171,7 +167,7 @@ export async function POST(request: NextRequest, context: RouteContext<"/api/aut
         return authResponse({ error: "Sign-in could not be completed." }, 503);
       }
       const response = authResponse({ method: result.method }, 202);
-      setChallenge(response, result.challenge_id, remember);
+      setChallenge(response, result.challenge_id);
       return response;
     }
 
@@ -180,7 +176,7 @@ export async function POST(request: NextRequest, context: RouteContext<"/api/aut
       return authResponse({ error: "Access denied." }, 403);
     }
     const response = authResponse({ destination });
-    setSession(response, result.access, result.refresh, remember);
+    setSession(response, result.access, result.refresh);
     clearCookie(response, cookieNames.challenge);
     return response;
   } catch {

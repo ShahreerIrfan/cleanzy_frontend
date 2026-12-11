@@ -11,6 +11,7 @@ import CleanerPanel from "../cleaners/cleaner-panel";
 import type { CatalogView } from "../services/types";
 import CatalogPanel from "../services/catalog-panel";
 import DashboardLayout from "./dashboard-layout";
+import DashboardSkeleton from "./dashboard-skeleton";
 import type { OverviewCounts } from "./dashboard-overview";
 
 const unavailable = <p className="dash-session-state" role="alert">The admin portal is temporarily unavailable. Try again shortly.</p>;
@@ -35,7 +36,7 @@ export default async function DashboardSession({ section = "overview", catalogVi
 
   if (!response || response.status === 401) {
     if (!canRefresh) redirect("/");
-    return <main className="dash-session-state"><SessionButton action="refresh" /></main>;
+    return <SessionButton action="refresh" fallback={<DashboardSkeleton bookings={section === "bookings" && !bookingId && !bookingSettings} />} />;
   }
 
   if (response.status === 403) redirect("/");
