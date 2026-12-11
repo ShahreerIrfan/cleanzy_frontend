@@ -20,6 +20,7 @@ export const cookieNames = {
 const cookieOptions = { httpOnly: true, sameSite: "strict", secure, path: "/" } as const;
 const apiBase = process.env.DJANGO_API_URL ?? "http://127.0.0.1:8000";
 const noStore = "no-store, no-cache, must-revalidate";
+const pendingRenewals = new Map<string, Promise<Response>>();
 
 export const roles = {
   SUPER_ADMIN: "Super Admin",
@@ -58,6 +59,19 @@ export async function djangoRequest(
     redirect: "error",
     signal: AbortSignal.timeout(10_000),
   });
+}
+
+export async function renewDjangoSession(refresh: string) {
+  let pending = pendingRenewals.get(refresh);
+  if (!pending) {
+    pending = djangoRequest("/api/refresh/", { body: { refresh } });
+    pendingRenewals.set(refresh, pending);
+  }
+  try {
+    return (await pending).clone();
+  } finally {
+    if (pendingRenewals.get(refresh) === pending) pendingRenewals.delete(refresh);
+  }
 }
 
 export function authResponse(body: object, status = 200, headers?: HeadersInit) {

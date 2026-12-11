@@ -7,6 +7,7 @@ import {
   djangoRequest,
   workspaceForRole,
   readPackedCookie,
+  renewDjangoSession,
   setChallenge,
   setSession,
 } from "@/app/auth-session";
@@ -150,7 +151,9 @@ export async function POST(request: NextRequest, context: RouteContext<"/api/aut
       return response;
     }
 
-    const upstream = await djangoRequest("/api/" + action + "/", { body: payload });
+    const upstream = action === "refresh" && typeof payload.refresh === "string"
+      ? await renewDjangoSession(payload.refresh)
+      : await djangoRequest("/api/" + action + "/", { body: payload });
     if (!upstream.ok) {
       if (action === "login" && upstream.status === 403) {
         const result = await upstream.json();
