@@ -17,7 +17,14 @@
   outline-offset: 3px;
 }
 .dash-main, .dash-content, .dash-desktop-sidebar { min-width: 0; }
-.dash-desktop-sidebar { border-right: 1px solid var(--dash-line); }
+.dash-desktop-sidebar {
+  position: sticky;
+  inset-block-start: 0;
+  align-self: start;
+  height: 100dvh;
+  overflow-y: auto;
+  border-right: 1px solid var(--dash-line);
+}
 .dash-sidebar { position: relative; padding: 0 13px 24px; }
 .dash-brand { min-height: 105px; display: grid; align-items: center; padding-left: 22px; width: max-content; }
 .dash-brand img { display: block; width: 140px; height: auto; }

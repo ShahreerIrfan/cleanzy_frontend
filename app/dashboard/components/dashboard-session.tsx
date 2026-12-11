@@ -10,9 +10,9 @@ import { bookingPath } from "../bookings/booking-visuals";
 import CleanerPanel from "../cleaners/cleaner-panel";
 import type { CatalogView } from "../services/types";
 import CatalogPanel from "../services/catalog-panel";
-import DashboardLayout from "./dashboard-layout";
+import DashboardHeader from "./dashboard-header";
 import DashboardSkeleton from "./dashboard-skeleton";
-import type { OverviewCounts } from "./dashboard-overview";
+import DashboardOverview, { type OverviewCounts } from "./dashboard-overview";
 
 const unavailable = <p className="dash-session-state" role="alert">The admin portal is temporarily unavailable. Try again shortly.</p>;
 
@@ -80,9 +80,11 @@ export default async function DashboardSession({ section = "overview", catalogVi
       } catch { /* The detail view supports retrying history. */ }
     }
   }
-  return <DashboardLayout email={user.email} role={roles[role]} displayName={displayName}
-    counts={counts} section={section} catalogView={catalogView} date={new Date().toISOString()}
-    bookingList={section === "bookings" && !bookingId && !bookingSettings} bookingDetail={Boolean(bookingId)}>
+  return <>
+    <DashboardHeader email={user.email} role={roles[role]} displayName={displayName}
+      bookingList={section === "bookings" && !bookingSettings} />
+    <main className="dash-content">
+    {section === "overview" && <DashboardOverview counts={counts} displayName={displayName} date={new Date().toISOString()} />}
     {section === "services" && access && <CatalogPanel access={access} canEdit={role === "SUPER_ADMIN"} view={catalogView} />}
     {section === "bookings" && access && (bookingId ? booking
       ? <BookingDetail initial={booking} initialHistory={bookingActivity} canManage={canManageBookings} />
@@ -93,5 +95,6 @@ export default async function DashboardSession({ section = "overview", catalogVi
         <BookingSettingsPanel access={access} canEdit={role === "SUPER_ADMIN"} />
       </section> : <BookingPanel access={access} audience="admin" role={role} />)}
     {section === "cleaners" && access && <CleanerPanel access={access} canReview={role === "SUPER_ADMIN" || role === "OPERATIONS"} />}
-  </DashboardLayout>;
+    </main>
+  </>;
 }

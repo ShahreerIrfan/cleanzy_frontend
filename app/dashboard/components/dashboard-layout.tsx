@@ -1,11 +1,19 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, Suspense, useContext, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import type { CatalogView } from "../services/types";
 import DashboardSidebar from "./dashboard-sidebar";
-import DashboardHeader from "./dashboard-header";
-import DashboardOverview, { type OverviewCounts } from "./dashboard-overview";
+import DashboardIcon from "./dashboard-icon";
 
+const NavigationContext = createContext<{ id: string; expanded: boolean; toggle: () => void } | null>(null);
+
+export function DashboardMenuButton() {
+  const navigation = useContext(NavigationContext);
+  if (!navigation) return null;
+  return <button type="button" className="dash-icon-button" aria-label="Toggle navigation" aria-controls={navigation.id}
+    aria-expanded={navigation.expanded} onClick={navigation.toggle}><DashboardIcon name="menu" /></button>;
+}
 
 const narrowLayout = "(max-width: 1050px)";
 function subscribe(callback: () => void) {
@@ -16,18 +24,19 @@ function subscribe(callback: () => void) {
 function isNarrow() { return window.matchMedia(narrowLayout).matches; }
 function serverLayout() { return false; }
 
-export default function DashboardLayout({ email, role, displayName, counts, section, catalogView, date, children, bookingList, bookingDetail }: {
-  email?: string;
-  role: string;
-  displayName: string;
-  counts: OverviewCounts | null;
-  section: "overview" | "bookings" | "services" | "cleaners";
-  catalogView: CatalogView;
-  children?: ReactNode;
-  date: string;
-  bookingList?: boolean;
-  bookingDetail?: boolean;
-}) {
+function DashboardRoute({ onChange }: { onChange: (pathname: string) => void }) {
+  const pathname = usePathname();
+  useLayoutEffect(() => onChange(pathname), [onChange, pathname]);
+  return null;
+}
+
+export default function DashboardLayout({ children }: { children: ReactNode }) {
+  const [pathname, setPathname] = useState("/dashboard");
+  const [, , route, subpage] = pathname.split("/");
+  const section = route === "bookings" || route === "services" || route === "cleaners" ? route : "overview";
+  const catalogView: CatalogView = subpage === "categories" || subpage === "add-ons" ? subpage : "all";
+  const bookingList = section === "bookings" && !subpage;
+  const bookingDetail = section === "bookings" && Boolean(subpage) && subpage !== "settings";
   const narrow = useSyncExternalStore(subscribe, isNarrow, serverLayout);
   const [collapsed, setCollapsed] = useState(false);
   const [drawer, setDrawer] = useState(false);
@@ -49,8 +58,12 @@ export default function DashboardLayout({ email, role, displayName, counts, sect
     dialog.current?.close();
   }
 
-  return (
-    <div className={"dash-layout" + (collapsed ? " dash-layout-collapsed" : "") + (bookingList || bookingDetail ? " dash-bookings-list" : "") + (bookingDetail ? " dash-booking-detail" : "")}>
+  return <NavigationContext.Provider value={{
+    id: narrow ? "dashboard-navigation-drawer" : "dashboard-navigation", expanded: narrow ? drawer : !collapsed, toggle,
+  }}>
+    <Suspense fallback={null}><DashboardRoute onChange={setPathname} /></Suspense>
+    <div className={"dash-layout" + (collapsed ? " dash-layout-collapsed" : "") + (bookingList || bookingDetail ? " dash-bookings-list" : "")
+      + (bookingDetail ? " dash-booking-detail" : "") + (section === "cleaners" ? " dash-cleaners" : "")}>
       <div id="dashboard-navigation" className="dash-desktop-sidebar" hidden={collapsed}>
         <DashboardSidebar section={section} catalogView={catalogView} />
       </div>
@@ -60,14 +73,7 @@ export default function DashboardLayout({ email, role, displayName, counts, sect
           <DashboardSidebar section={section} catalogView={catalogView} close={closeDrawer} />
         </dialog>
       )}
-      <div className="dash-main">
-        <DashboardHeader email={email} role={role} displayName={displayName} toggle={toggle}
-          navigationId={narrow ? "dashboard-navigation-drawer" : "dashboard-navigation"} expanded={narrow ? drawer : !collapsed}
-          bookingList={bookingList || bookingDetail} />
-        <main className="dash-content">
-          {section === "overview" ? <DashboardOverview counts={counts} displayName={displayName} date={date} /> : children}
-        </main>
-      </div>
+      <div className="dash-main">{children}</div>
     </div>
-  );
+  </NavigationContext.Provider>;
 }

@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 
 export default function SessionButton({ action, fallback }: { action: "refresh" | "logout"; fallback?: ReactNode }) {
+  const router = useRouter();
   const [error, setError] = useState("");
   const [pending, setPending] = useState(action === "refresh");
   const request = useRef<Promise<void> | null>(null);
@@ -17,7 +19,7 @@ export default function SessionButton({ action, fallback }: { action: "refresh" 
         body: "{}",
       });
       if (response.ok || response.status === 401) {
-        if (action === "refresh" && response.ok) window.location.reload();
+        if (action === "refresh" && response.ok) router.refresh();
         else window.location.replace("/");
         return;
       }

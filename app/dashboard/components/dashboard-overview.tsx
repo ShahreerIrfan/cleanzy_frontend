@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import DashboardIcon from "./dashboard-icon";
 import Metrics from "./dashboard-panels";
