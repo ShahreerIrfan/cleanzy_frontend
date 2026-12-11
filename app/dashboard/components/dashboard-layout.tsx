@@ -16,7 +16,7 @@ function subscribe(callback: () => void) {
 function isNarrow() { return window.matchMedia(narrowLayout).matches; }
 function serverLayout() { return false; }
 
-export default function DashboardLayout({ email, role, displayName, counts, section, catalogView, date, children, bookingList }: {
+export default function DashboardLayout({ email, role, displayName, counts, section, catalogView, date, children, bookingList, bookingDetail }: {
   email?: string;
   role: string;
   displayName: string;
@@ -26,6 +26,7 @@ export default function DashboardLayout({ email, role, displayName, counts, sect
   children?: ReactNode;
   date: string;
   bookingList?: boolean;
+  bookingDetail?: boolean;
 }) {
   const narrow = useSyncExternalStore(subscribe, isNarrow, serverLayout);
   const [collapsed, setCollapsed] = useState(false);
@@ -49,7 +50,7 @@ export default function DashboardLayout({ email, role, displayName, counts, sect
   }
 
   return (
-    <div className={"dash-layout" + (collapsed ? " dash-layout-collapsed" : "") + (bookingList ? " dash-bookings-list" : "")}>
+    <div className={"dash-layout" + (collapsed ? " dash-layout-collapsed" : "") + (bookingList || bookingDetail ? " dash-bookings-list" : "") + (bookingDetail ? " dash-booking-detail" : "")}>
       <div id="dashboard-navigation" className="dash-desktop-sidebar" hidden={collapsed}>
         <DashboardSidebar section={section} catalogView={catalogView} />
       </div>
@@ -62,7 +63,7 @@ export default function DashboardLayout({ email, role, displayName, counts, sect
       <div className="dash-main">
         <DashboardHeader email={email} role={role} displayName={displayName} toggle={toggle}
           navigationId={narrow ? "dashboard-navigation-drawer" : "dashboard-navigation"} expanded={narrow ? drawer : !collapsed}
-          bookingList={bookingList} />
+          bookingList={bookingList || bookingDetail} />
         <main className="dash-content">
           {section === "overview" ? <DashboardOverview counts={counts} displayName={displayName} date={date} /> : children}
         </main>

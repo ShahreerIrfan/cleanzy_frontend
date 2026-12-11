@@ -4,11 +4,12 @@ export const zones = [
 export type Line = { label: string; amount: string };
 export type Quote = { subtotal: string; price_lines: Line[]; duration_minutes: number };
 export type Booking = {
-  id: string; package_name: string; scheduled_at: string; ends_at: string; kind: "cleaning" | "moving";
+  id: string; reference?: string; package_name: string; scheduled_at: string; ends_at: string; kind: "cleaning" | "moving";
   status: string; status_label: string; zone: string; crew_size: number; emergency: boolean;
   payout?: string | null; subtotal?: string; price_lines?: Line[]; address?: string; destination?: string;
   notes?: string; customer_name?: string; checklist?: { title: string; items: string[] }[];
   customer_email?: string | null; customer_phone?: string | null;
+  created_at?: string; provider_email?: string | null; provider_phone?: string | null; provider_photo?: string | null;
   candidate_ids?: number[]; provider_name?: string | null; assigned_provider?: number | null; help_requested_at?: string | null;
   offer_status?: string; service_id?: number;
   offers?: { provider_id: number; name: string; status: string; eligible: boolean; responded_at: string | null }[];

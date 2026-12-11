@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import Link from "next/link";
 import { refreshBookingQueue } from "../../booking/actions";
 import { zones, type Booking, type BookingQueue, type Provider, type QueueTab } from "../../booking/types";
-import { BookingIcon, bookingListParams, bookingReference } from "./booking-visuals";
+import { BookingIcon, bookingListParams, bookingPath, bookingReference } from "./booking-visuals";
 
 const tabs: [QueueTab, string, string][] = [
   ["all", "Total Bookings", "calendar-days"], ["attention", "Needs Attention", "user"],
@@ -23,8 +23,8 @@ function statusAppearance(item: Booking) {
 }
 
 function BookingRow({ item, index, canManage }: { item: Booking; index: number; canManage: boolean }) {
-  const reference = bookingReference(item.id);
-  const path = `/dashboard/bookings/${item.id}`;
+  const reference = bookingReference(item.id, item.reference);
+  const path = bookingPath(item);
   const status = statusAppearance(item);
   const [service, ...packageParts] = item.package_name.split(" · ");
   const customer = item.customer_name || "Customer";

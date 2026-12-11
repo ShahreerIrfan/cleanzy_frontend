@@ -4,8 +4,9 @@ import Link from "next/link";
 import { cookieNames, djangoRequest, isPortalRole, roles } from "../../auth-session";
 import SessionButton from "../../sign-in/session-button";
 import BookingPanel, { BookingSettingsPanel } from "../../booking/booking-panel";
-import type { Booking } from "../../booking/types";
+import type { Booking, BookingHistory } from "../../booking/types";
 import BookingDetail from "../bookings/booking-detail";
+import { bookingPath } from "../bookings/booking-visuals";
 import CleanerPanel from "../cleaners/cleaner-panel";
 import type { CatalogView } from "../services/types";
 import CatalogPanel from "../services/catalog-panel";
@@ -62,20 +63,28 @@ export default async function DashboardSession({ section = "overview", catalogVi
   const displayName = [user.first_name, user.last_name].filter(Boolean).join(" ") || "Admin";
   const canManageBookings = role === "SUPER_ADMIN" || role === "OPERATIONS";
   let booking: Booking | undefined;
+  let bookingActivity: BookingHistory | undefined;
   if (bookingId && access) {
-    if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(bookingId)) notFound();
+    if (!/^(?:bk-(?:[0-9a-f]{8}|[0-9a-f]{32})|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/i.test(bookingId)) notFound();
     let bookingResponse: Response | undefined;
-    try { bookingResponse = await djangoRequest(`/api/admin/bookings/${bookingId}/`, { access }); }
+    try { bookingResponse = await djangoRequest(`/api/admin/bookings/${bookingId.toLowerCase()}/`, { access }); }
     catch { /* Render the availability fallback below. */ }
     if (bookingResponse?.status === 404) notFound();
-    if (bookingResponse?.ok) booking = await bookingResponse.json() as Booking;
+    if (bookingResponse?.ok) {
+      booking = await bookingResponse.json() as Booking;
+      if (booking.reference && bookingId !== booking.reference) redirect(bookingPath(booking));
+      try {
+        const historyResponse = await djangoRequest(`/api/admin/bookings/${booking.id}/history/`, { access });
+        if (historyResponse.ok) bookingActivity = await historyResponse.json() as BookingHistory;
+      } catch { /* The detail view supports retrying history. */ }
+    }
   }
   return <DashboardLayout email={user.email} role={roles[role]} displayName={displayName}
     counts={counts} section={section} catalogView={catalogView} date={new Date().toISOString()}
-    bookingList={section === "bookings" && !bookingId && !bookingSettings}>
+    bookingList={section === "bookings" && !bookingId && !bookingSettings} bookingDetail={Boolean(bookingId)}>
     {section === "services" && access && <CatalogPanel access={access} canEdit={role === "SUPER_ADMIN"} view={catalogView} />}
     {section === "bookings" && access && (bookingId ? booking
-      ? <BookingDetail initial={booking} canManage={canManageBookings} />
+      ? <BookingDetail initial={booking} initialHistory={bookingActivity} canManage={canManageBookings} />
       : unavailable
       : bookingSettings ? <section className="bk-detail">
         <Link className="bk-back" href="/dashboard/bookings">All bookings</Link>

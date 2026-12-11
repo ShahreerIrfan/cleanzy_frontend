@@ -4,6 +4,7 @@ import DashboardSession from "../../components/dashboard-session";
 import "../../dashboard.css";
 import "../../../booking/booking.css";
 import "../bookings-design.css";
+import "../booking-detail.css";
 
 export const metadata: Metadata = { title: "Booking details | Cleenzy" };
 
