@@ -2,11 +2,6 @@
 .dash-cleaners .dash-topbar { min-height: 68px; padding-inline: 23px; border-color: #edf1f4; }
 .dash-cleaners .dash-control { min-height: 39px; border-radius: 10px; font-size: .87rem; }
 .dash-cleaners .dash-content { padding: 14px 24px 35px 26px; background: #fdfefe; }
-.dash-cleaners .dash-brand { min-height: 97px; padding-left: 14px; }
-.dash-cleaners .dash-brand img { width: 125px; }
-.dash-cleaners .dash-sidebar nav { margin-top: 18px; }
-.dash-cleaners .dash-nav-item { font-size: .88rem; min-height: 40px; gap: 15px; }
-.dash-cleaners .dash-nav-item img { width: 20px; height: 20px; }
 
 .cleaner-queue {
   --cleaner-ink: #122238; --cleaner-muted: #495b75; --cleaner-green: #078521;

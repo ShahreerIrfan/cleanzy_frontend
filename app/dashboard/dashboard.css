@@ -24,31 +24,31 @@
   height: 100dvh;
   overflow-y: auto;
   border-right: 1px solid var(--dash-line);
+  background: #fff url("/asset/bookings/images/sidebar-leaves.webp") left bottom / 100% auto no-repeat;
 }
-.dash-sidebar { position: relative; padding: 0 13px 24px; }
-.dash-brand { min-height: 105px; display: grid; align-items: center; padding-left: 22px; width: max-content; }
-.dash-brand img { display: block; width: 140px; height: auto; }
-.dash-sidebar nav { margin-top: 22px; }
-.dash-sidebar nav p { padding: 0 13px; margin-bottom: 12px; color: var(--dash-muted); font-size: 12px; text-transform: uppercase; font-weight: 650; }
+.dash-sidebar { position: relative; padding: 0 9px 24px; color: #122238; }
+.dash-brand { min-height: 117px; display: grid; align-items: center; padding-left: 25px; width: max-content; }
+.dash-brand img { display: block; width: 130px; height: auto; }
+.dash-sidebar nav { margin-top: 16px; }
+.dash-sidebar nav p { padding: 0 21px; margin-bottom: 12px; color: var(--dash-muted); font-size: 12px; text-transform: uppercase; font-weight: 650; }
 .dash-sidebar li + li { margin-top: 2px; }
 .dash-nav-item {
   display: flex;
   align-items: center;
   gap: 16px;
-  min-height: 45px;
-  padding: 0 14px;
+  min-height: 46px;
+  padding: 0 18px;
   border-left: 2px solid transparent;
   border-radius: 7px;
-  font-size: 1rem;
+  font-size: .92rem;
   white-space: nowrap;
 }
-.dash-nav-item img { width: 22px; height: 22px; opacity: .72; }
+.dash-nav-item img { width: 19px; height: 19px; opacity: .94; }
 .dash-nav-item[aria-current] { background: #e7f9eb; color: #056a21; border-left-color: #079221; font-weight: 700; }
 .dash-nav-item[aria-current] img, .dash-metric-icon img, .dash-location summary img:first-child, .dash-link img {
   filter: invert(32%) sepia(65%) saturate(1429%) hue-rotate(104deg) brightness(85%);
   opacity: 1;
 }
-.dash-nav-item[aria-disabled] { color: #596477; }
 a.dash-nav-item:hover { background: #eff7f1; }
 .dash-nav-settings { margin: 28px 6px 0; padding-top: 14px; border-top: 1px solid var(--dash-line); }
 

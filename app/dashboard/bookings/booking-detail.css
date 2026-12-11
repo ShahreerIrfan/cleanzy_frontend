@@ -1,7 +1,5 @@
 .dash-booking-detail .dash-content { padding: 25px 24px 38px; background: #f6f8fb; min-height: calc(100svh - 60px); }
 .dash-booking-detail .dash-topbar { min-height: 60px; }
-.dash-booking-detail .dash-brand { min-height: 95px; padding-left: 20px; }
-.dash-booking-detail .dash-sidebar nav { margin-top: 14px; }
 .bd-page { --bd-ink: #122238; --bd-muted: #536275; --bd-green: #078521; --bd-line: #e7edf3; color: var(--bd-ink); font-size: .9rem; }
 .bd-back, .bd-text { display: inline-flex; align-items: center; gap: 4px; color: #087521; font-weight: 700; cursor: pointer; }
 .bd-back { margin-bottom: 14px; --bk-icon-size: 15px; }

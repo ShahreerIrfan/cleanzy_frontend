@@ -17,7 +17,7 @@ export default function DashboardSidebar({ section, catalogView, close }: { sect
   return (
     <aside className="dash-sidebar">
       <Link href="/dashboard" className="dash-brand" onClick={close} aria-label="Cleenzy dashboard">
-        <Image src="/cleenzy/logo.png" alt="Cleenzy" width={273} height={182} sizes="140px" />
+        <Image src="/cleenzy/logo.png" alt="Cleenzy" width={273} height={182} sizes="130px" />
       </Link>
       {close && <button type="button" className="dash-icon-button dash-drawer-close" aria-label="Close navigation" onClick={close}>
         <DashboardIcon name="close" />

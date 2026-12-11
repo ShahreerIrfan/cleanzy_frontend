@@ -3,17 +3,6 @@
   --dash-green: #078521;
 }
 .dash-bookings-list .dash-content { padding: 0; }
-.dash-bookings-list .dash-desktop-sidebar {
-  background: #fff url("/asset/bookings/images/sidebar-leaves.webp") left bottom / 100% auto no-repeat;
-}
-.dash-bookings-list .dash-sidebar { padding-inline: 9px; }
-.dash-bookings-list .dash-brand { min-height: 117px; padding-left: 25px; }
-.dash-bookings-list .dash-brand img { width: 130px; }
-.dash-bookings-list .dash-sidebar nav { margin-top: 16px; }
-.dash-bookings-list .dash-sidebar nav p { padding-inline: 21px; }
-.dash-bookings-list .dash-nav-item { padding-inline: 18px; min-height: 46px; font-size: .92rem; }
-.dash-bookings-list .dash-nav-item img { width: 19px; height: 19px; opacity: .94; }
-.dash-bookings-list .dash-nav-item[aria-disabled] { color: #122238; }
 .dash-bookings-list .dash-topbar { min-height: 65px; padding-inline: 22px; background: #fdfdfd; }
 .dash-bookings-list .dash-control { border-color: #e5ebef; border-radius: 14px; min-height: 40px; font-size: .85rem; }
 .dash-bookings-list .dash-search kbd { display: none; }
