@@ -32,9 +32,9 @@ function DashboardRoute({ onChange }: { onChange: (pathname: string) => void }) 
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   const [pathname, setPathname] = useState("/dashboard");
-  const [, , route, subpage] = pathname.split("/");
+  const [, , route, subpage, action] = pathname.split("/");
   const section = route === "bookings" || route === "services" || route === "cleaners" ? route : "overview";
-  const catalogView: CatalogView = subpage === "categories" || subpage === "add-ons" ? subpage : "all";
+  const catalogView: CatalogView = !action && (subpage === "categories" || subpage === "add-ons") ? subpage : "all";
   const bookingList = section === "bookings" && !subpage;
   const bookingDetail = section === "bookings" && Boolean(subpage) && subpage !== "settings";
   const narrow = useSyncExternalStore(subscribe, isNarrow, serverLayout);

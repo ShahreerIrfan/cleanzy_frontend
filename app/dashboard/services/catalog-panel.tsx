@@ -1,6 +1,8 @@
+import { notFound, redirect } from "next/navigation";
 import { djangoRequest } from "../../auth-session";
 import CatalogManager from "./catalog-manager";
 import CategoryManager from "./category-manager";
+import ServiceEdit from "./service-edit";
 import type { AddOn, CatalogView, Category, Service } from "./types";
 
 async function load<T>(path: string, access: string): Promise<T | null> {
@@ -12,8 +14,11 @@ async function load<T>(path: string, access: string): Promise<T | null> {
   }
 }
 
-export default async function CatalogPanel({ access, canEdit, view }: { access: string; canEdit: boolean; view: CatalogView }) {
+export default async function CatalogPanel({ access, canEdit, view, editSlug }: {
+  access: string; canEdit: boolean; view: CatalogView; editSlug?: string;
+}) {
   const unavailable = <p className="catalog-notice" role="alert">The catalog could not be loaded. Reload this page to try again.</p>;
+  if (editSlug !== undefined && !canEdit) redirect("/dashboard/services");
   if (view === "categories") {
     const categories = await load<Category[]>("/api/admin/service-categories/", access);
     return categories ? <CategoryManager items={categories} canEdit={canEdit} /> : unavailable;
@@ -27,7 +32,11 @@ export default async function CatalogPanel({ access, canEdit, view }: { access: 
     load<AddOn[]>("/api/admin/add-ons/", access),
     load<Category[]>("/api/admin/service-categories/", access),
   ]);
-  return services && addOns && categories
-    ? <CatalogManager services={services} addOns={addOns} categories={categories} canEdit={canEdit} resource="services" />
-    : unavailable;
+  if (!services || !addOns || !categories) return unavailable;
+  if (editSlug !== undefined) {
+    const service = services.find(item => item.slug === editSlug);
+    if (!service) notFound();
+    return <ServiceEdit service={service} addOns={addOns} categories={categories} />;
+  }
+  return <CatalogManager services={services} addOns={addOns} categories={categories} canEdit={canEdit} resource="services" />;
 }

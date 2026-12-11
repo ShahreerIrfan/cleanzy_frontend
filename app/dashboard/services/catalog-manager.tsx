@@ -11,7 +11,7 @@ import { formatPrice, type AddOn, type Category, type Service } from "./types";
 export default function CatalogManager({ services, addOns, categories, canEdit, resource }: {
   services: Service[]; addOns: AddOn[]; categories: Category[]; canEdit: boolean; resource: "services" | "add-ons";
 }) {
-  const [editor, setEditor] = useState<Service | AddOn | null | undefined>();
+  const [editor, setEditor] = useState<AddOn | null | undefined>();
   const [notice, setNotice] = useState("");
   const [filter, setFilter] = useState("");
   const [status, setStatus] = useState("");
@@ -116,8 +116,11 @@ export default function CatalogManager({ services, addOns, categories, canEdit, 
                     <td><span className="catalog-status" data-active={active}>{active ? "Active" : "Inactive"}</span></td>
                     {(service || canEdit) && <td><div className="catalog-row-actions">
                       {service && <button type="button" className="dash-link" onClick={() => setPreview(service)}>View</button>}
-                      {canEdit && <button type="button" className="dash-link" aria-label={`Edit ${item.name}`}
-                      onClick={() => { setEditor(item); setNotice(""); }}>Edit</button>}</div></td>}
+                      {canEdit && ("options" in item
+                        ? <Link href={`/dashboard/services/${encodeURIComponent(item.slug)}/edit`}
+                          className="dash-link" aria-label={`Edit ${item.name}`}>Edit</Link>
+                        : <button type="button" className="dash-link" aria-label={`Edit ${item.name}`}
+                          onClick={() => { setEditor(item); setNotice(""); }}>Edit</button>)}</div></td>}
                   </tr>;
                 })}
                 {!items.length && <tr><td colSpan={packageMode ? 8 : 4 + Number(canEdit)}>

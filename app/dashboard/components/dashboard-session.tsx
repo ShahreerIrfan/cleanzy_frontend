@@ -16,9 +16,9 @@ import DashboardOverview, { type OverviewCounts } from "./dashboard-overview";
 
 const unavailable = <p className="dash-session-state" role="alert">The admin portal is temporarily unavailable. Try again shortly.</p>;
 
-export default async function DashboardSession({ section = "overview", catalogView = "all", bookingId, bookingSettings }: {
+export default async function DashboardSession({ section = "overview", catalogView = "all", bookingId, bookingSettings, serviceSlug }: {
   section?: "overview" | "bookings" | "services" | "cleaners"; catalogView?: CatalogView;
-  bookingId?: string; bookingSettings?: boolean;
+  bookingId?: string; bookingSettings?: boolean; serviceSlug?: string;
 }) {
   const session = await cookies();
   const access = session.get(cookieNames.access)?.value;
@@ -85,7 +85,7 @@ export default async function DashboardSession({ section = "overview", catalogVi
       bookingList={section === "bookings" && !bookingSettings} />
     <main className="dash-content">
     {section === "overview" && <DashboardOverview counts={counts} displayName={displayName} date={new Date().toISOString()} />}
-    {section === "services" && access && <CatalogPanel access={access} canEdit={role === "SUPER_ADMIN"} view={catalogView} />}
+    {section === "services" && access && <CatalogPanel access={access} canEdit={role === "SUPER_ADMIN"} view={catalogView} editSlug={serviceSlug} />}
     {section === "bookings" && access && (bookingId ? booking
       ? <BookingDetail initial={booking} initialHistory={bookingActivity} canManage={canManageBookings} />
       : unavailable
