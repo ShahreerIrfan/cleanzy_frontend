@@ -2,16 +2,16 @@
 
 import { cookies, headers } from "next/headers";
 import { appOrigin, cookieNames, djangoRequest } from "../../auth-session";
-import { applicationStatuses, type ApplicationPage, type CleanerApplication, type CleanerStatus } from "./types";
+import { applicationStatuses, cleanerPageSize, type ApplicationPage, type CleanerApplication, type CleanerFilters } from "./types";
 
-export async function loadCleanerApplications(status: CleanerStatus | "", page: number) {
-  if ((status !== "" && !applicationStatuses.some(([value]) => value === status)) || !Number.isSafeInteger(page) || page < 1) {
+export async function loadCleanerApplications(filters: CleanerFilters, page: number) {
+  if ((filters.status !== "" && !applicationStatuses.some(([value]) => value === filters.status)) || !Number.isSafeInteger(page) || page < 1) {
     return { error: "Invalid application filter." };
   }
   const access = (await cookies()).get(cookieNames.access)?.value;
   if (!access) return { error: "Your session expired. Reload the dashboard." };
   try {
-    const query = new URLSearchParams({ status, page: String(page) });
+    const query = new URLSearchParams({ ...filters, page: String(page), page_size: String(cleanerPageSize) });
     const response = await djangoRequest(`/api/admin/cleaner-applications/?${query}`, { access });
     if (response.ok) return { data: await response.json() as ApplicationPage };
   } catch {
@@ -20,11 +20,24 @@ export async function loadCleanerApplications(status: CleanerStatus | "", page: 
   return { error: "Cleaner applications could not be loaded." };
 }
 
+export async function exportCleanerApplications(filters: CleanerFilters) {
+  const access = (await cookies()).get(cookieNames.access)?.value;
+  if (!access) return { error: "Your session expired. Reload the dashboard." };
+  try {
+    const query = new URLSearchParams({ ...filters, export: "csv" });
+    const response = await djangoRequest(`/api/admin/cleaner-applications/?${query}`, { access });
+    if (response.ok) return { csv: await response.text() };
+  } catch {
+    // The export control can display a retryable message.
+  }
+  return { error: "Cleaner applications could not be exported." };
+}
+
 export async function reviewCleaner(
   id: number, decision: string, note: string, backgroundVerified: boolean,
 ) {
   if ((await headers()).get("origin") !== appOrigin) return { error: "Request origin is not allowed." };
-  if (!Number.isSafeInteger(id) || id < 1 || !["approve", "reject", "suspend"].includes(decision)
+  if (!Number.isSafeInteger(id) || id < 1 || !["start", "approve", "reject", "suspend"].includes(decision)
     || typeof note !== "string" || note.length > 500 || typeof backgroundVerified !== "boolean") {
     return { error: "Invalid review." };
   }
