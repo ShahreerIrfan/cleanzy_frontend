@@ -2,7 +2,7 @@
 
 import { cookies, headers } from "next/headers";
 import { appOrigin, cookieNames, djangoRequest } from "../auth-session";
-import type { Booking, Quote } from "./types";
+import type { AvailabilitySchedule, Booking, BookingHistory, BookingQueue, Quote } from "./types";
 
 type Result<T> = { data: T; error?: never } | { error: string; data?: never };
 
@@ -33,6 +33,16 @@ export async function submitBooking(body: Record<string, unknown>) {
 }
 export async function refreshBookings() {
   return request<Booking[]>("/api/bookings/");
+}
+export async function refreshBookingQueue(filters: Record<string, string>) {
+  return request<BookingQueue>(`/api/admin/bookings/?${new URLSearchParams(filters)}`);
+}
+export async function bookingHistory(id: string) {
+  if (typeof id !== "string" || !/^[a-f0-9-]{36}$/i.test(id)) return { error: "Invalid booking." };
+  return request<BookingHistory>(`/api/admin/bookings/${id}/history/`);
+}
+export async function saveAvailabilityWindows(windows: AvailabilitySchedule["windows"]) {
+  return request<AvailabilitySchedule>("/api/provider/availability/windows/", { windows });
 }
 export async function setAvailability(online: boolean) {
   return request<{ online: boolean; notifications: boolean }>("/api/provider/availability/", { online });

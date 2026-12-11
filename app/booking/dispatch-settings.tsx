@@ -22,6 +22,7 @@ export default function DispatchSettings({ variants, providers, services, canEdi
     try {
       const result = provider ? await saveProvider(provider.id, {
         zones: form.getAll("zones"), cleaning: form.has("cleaning"), truck: form.has("truck"), crew_size: Number(form.get("crew_size")),
+        services: form.getAll("services").map(Number),
       }) : await saveVariant(variant?.id ?? null, {
         service: Number(form.get("service")), name: form.get("name"), kind: form.get("kind"), price: form.get("price"),
         payout: form.get("payout") || null, duration_minutes: Number(form.get("duration_minutes")),
@@ -74,6 +75,11 @@ export default function DispatchSettings({ variants, providers, services, canEdi
                 </label>)}</fieldset>
               <label className="booking-check"><input type="checkbox" name="cleaning" defaultChecked={provider.cleaning} />Accepts cleaning jobs</label>
               <label className="booking-check"><input type="checkbox" name="truck" defaultChecked={provider.truck} />Has moving truck</label>
+              <fieldset className="booking-addons"><legend>Service skills</legend>
+                <p>Leave empty to use the cleaner’s general cleaning or moving capability.</p>
+                {services.map(service => <label className="booking-check" key={service.id}>
+                  <input type="checkbox" name="services" value={service.id} defaultChecked={provider.services.includes(service.id)} />{service.name}
+                </label>)}</fieldset>
               <label>Crew size<input type="number" min={1} max={20} name="crew_size" defaultValue={provider.crew_size} required /></label>
             </> : <>
               <div className="booking-fields">
