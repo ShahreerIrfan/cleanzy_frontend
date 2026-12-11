@@ -1,0 +1,19 @@
+.cleaner-queue { display: grid; gap: 12px; }
+.cleaner-queue-controls, .cleaner-card header { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.cleaner-queue-controls label { display: flex; gap: 7px; align-items: center; }
+.cleaner-cards { display: grid; gap: 12px; }
+.cleaner-card { background: white; border: 1px solid #dce5e0; border-radius: 10px; padding: clamp(13px, 3vw, 23px); overflow-wrap: anywhere; }
+.cleaner-card header { justify-content: space-between; }
+.cleaner-card h2 { font-size: 1.15rem; font-weight: 700; }
+.cleaner-card dl { display: grid; gap: 9px; margin-block: 12px; }
+.cleaner-card dt, .cleaner-card header p { color: #526174; font-size: .85rem; }
+.cleaner-card fieldset, .cleaner-card form label:not(.cleaner-check) { display: grid; gap: 9px; }
+.cleaner-check { display: flex; gap: 7px; align-items: baseline; }
+.cleaner-check input { accent-color: #087a2c; }
+.cleaner-queue :is(select, textarea), .cleaner-secondary { min-height: 39px; padding: 7px 10px; border: 1px solid #cbd7e2; border-radius: 6px; background: white; }
+.cleaner-secondary { cursor: pointer; }
+.cleaner-secondary:disabled { opacity: .6; cursor: default; }
+.cleaner-status { padding: 4px 8px; border-radius: 20px; background: #edf2f7; color: #294358; font-size: .85rem; }
+.cleaner-status[data-status=APPROVED] { background: #e7f9eb; color: #09672a; }
+.cleaner-status[data-status=PENDING] { background: #fff4da; color: #644700; }
+.cleaner-status:is([data-status=REJECTED], [data-status=SUSPENDED]), .cleaner-error { color: #922b2b; }

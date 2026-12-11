@@ -21,7 +21,7 @@ export default function DashboardLayout({ email, role, displayName, counts, sect
   role: string;
   displayName: string;
   counts: OverviewCounts | null;
-  section: "overview" | "bookings" | "services";
+  section: "overview" | "bookings" | "services" | "cleaners";
   catalogView: CatalogView;
   children?: ReactNode;
   date: string;
@@ -62,12 +62,12 @@ export default function DashboardLayout({ email, role, displayName, counts, sect
         <DashboardHeader email={email} role={role} displayName={displayName} toggle={toggle}
           navigationId={narrow ? "dashboard-navigation-drawer" : "dashboard-navigation"} expanded={narrow ? drawer : !collapsed} />
         <main className="dash-content">
-          {section === "overview" ? <DashboardOverview counts={counts} displayName={displayName} date={date} /> : section === "services" ? children : (
+          {section === "overview" ? <DashboardOverview counts={counts} displayName={displayName} date={date} /> : section === "bookings" ? (
             <>
               <div className="dash-intro"><div><h1>Bookings</h1><p>Cleaning bookings in Toronto.</p></div></div>
               {children}
             </>
-          )}
+          ) : children}
         </main>
       </div>
     </div>

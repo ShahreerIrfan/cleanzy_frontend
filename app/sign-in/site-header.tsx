@@ -2,13 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import SignInIcon from "./sign-in-icon";
 
-const upcomingPages = ["Pricing", "About Us", "Contact"];
+const upcomingPages = ["About Us", "Contact"];
 
 function HeaderLinks() {
   return (
     <ul className="site-header-links">
       <li><Link href="/">Home</Link></li>
       <li><Link href="/services">Services</Link></li>
+      <li><Link href="/become-a-cleaner">Become a cleaner</Link></li>
       {upcomingPages.map(label => <li key={label}><span aria-disabled="true">{label}</span></li>)}
     </ul>
   );
@@ -23,7 +24,7 @@ export default function SiteHeader() {
       <nav className="site-header-nav" aria-label="Main navigation"><HeaderLinks /></nav>
       <div className="site-header-actions">
         <span className="site-book-action" aria-disabled="true">Book a Service</span>
-        <a className="site-sign-in-action" href="#sign-in-title"><SignInIcon name="user" />Sign In</a>
+        <Link className="site-sign-in-action" href="/#sign-in-title"><SignInIcon name="user" />Sign In</Link>
         <details className="site-mobile-menu">
           <summary aria-label="Menu"><SignInIcon name="menu" /></summary>
           <nav aria-label="Mobile navigation"><HeaderLinks /></nav>

@@ -1,0 +1,25 @@
+.registration-shell { width: min(100% - 32px, 680px); margin-inline: auto; padding-block: 24px 64px; }
+.registration-card { display: grid; gap: 14px; background: white; border: 1px solid #dce5e0; border-radius: 18px; padding: clamp(20px, 5vw, 42px); box-shadow: 0 16px 46px #13233812; }
+.registration-card h1 { font-size: clamp(1.7rem, 5vw, 2.35rem); font-weight: 750; line-height: 1.15; }
+.registration-card p, .registration-review dt { color: #526174; }
+.registration-card a:not(.registration-primary) { color: #087a2c; font-weight: 650; text-decoration: underline; }
+.registration-card fieldset, .registration-grid, .registration-review { display: grid; gap: 12px; min-width: 0; }
+.registration-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.registration-card label { display: grid; gap: 5px; font-weight: 600; }
+.registration-card :is(input:not([type=checkbox]), textarea) { width: 100%; min-height: 42px; border: 1px solid #cbd7e2; border-radius: 8px; padding: 9px 10px; background: #f9fbfc; }
+.registration-card :is(input, textarea, a, button):focus-visible { outline: 2px solid #087a2c; outline-offset: 2px; }
+.registration-card input[type=checkbox] { accent-color: #087a2c; }
+.registration-card .registration-areas { grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); border: 1px solid #dce5e0; border-radius: 8px; padding: 12px; }
+.registration-areas legend { padding-inline: 5px; font-weight: 650; }
+.registration-areas label, .registration-card .registration-consent { display: flex; align-items: baseline; gap: 8px; }
+.registration-steps, .registration-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.registration-steps li { border-radius: 20px; background: #f2f6f8; color: #526174; padding: 6px 11px; font-size: .9rem; }
+.registration-steps [aria-current=step] { background: #e7f9eb; color: #09672a; font-weight: 700; }
+.registration-primary, .registration-secondary { display: inline-flex; justify-content: center; align-items: center; min-height: 42px; width: fit-content; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+.registration-primary { background: #087a2c; color: white; }
+.registration-secondary { border: 1px solid #cbd7e2; background: white; }
+.registration-card :disabled { opacity: .65; }
+.registration-review { padding: 12px; border-radius: 8px; background: #f2f6f8; overflow-wrap: anywhere; }
+.registration-review dt { font-size: .85rem; }
+.registration-card .registration-error { color: #922b2b; }
+@media (max-width: 540px) { .registration-grid { grid-template-columns: minmax(0, 1fr); } }

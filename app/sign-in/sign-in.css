@@ -69,6 +69,9 @@
 .site-sign-in-action img, .sign-in-submit img { filter: brightness(0) invert(1); }
 
 .site-mobile-menu { display: none; }
+.sign-in-account-links { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.sign-in-phone { display: grid; gap: 7px; font-weight: 650; }
+.sign-in-phone input { min-height: 47px; border: 1px solid #cbd7e2; border-radius: 12px; padding: 8px 12px; background: #edf3fb; }
 
 .sign-in-shell {
   display: grid;
