@@ -79,9 +79,9 @@ export default function AdminBookingQueue({ initial, providers, services, canMan
       if (result.data) {
         setResults(result.data);
         setError("");
-      } else setError(result.error);
+      } else if (showLoading) setError(result.error);
     } catch {
-      if (current === sequence.current) setError("The booking queue could not be refreshed.");
+      if (showLoading && current === sequence.current) setError("The booking queue could not be refreshed.");
     } finally {
       if (current === sequence.current) setLoading(false);
     }
