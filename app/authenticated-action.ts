@@ -40,5 +40,5 @@ export async function authenticatedAction<T>(
   } catch {
     return { error: failure };
   }
-  redirect("/");
+  redirect("/sign-in");
 }

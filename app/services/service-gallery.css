@@ -1,8 +1,9 @@
 .service-gallery { width: min(100%, 880px); margin: 18px 0; }
 .service-gallery-feature {
-  position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 13px; background: #eaf1f7;
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 13px; background: #f8fafc;
 }
-.service-gallery-feature img, .service-gallery-thumbs img { object-fit: cover; }
+.service-gallery-feature img { object-fit: contain; }
+.service-gallery-thumbs img { object-fit: cover; object-position: top center; }
 .service-gallery-thumbs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
 .service-gallery-thumbs button {
   position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; cursor: pointer;

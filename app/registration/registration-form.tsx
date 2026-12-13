@@ -89,7 +89,7 @@ export default function RegistrationForm({ cleaner = false, verifyPhone = false 
       ? "Your application is pending review. After Cleenzy approves it, you can sign in and view jobs in your service area."
       : verifyPhone ? "Sign in with your verified phone number to book your first service." : "Sign in to book your first service."}</p>
     {!verifyPhone && <p>{email}</p>}
-    <Link href="/#sign-in-title" className="registration-primary">Go to sign in</Link>
+    <Link href="/sign-in" className="registration-primary">Go to sign in</Link>
   </section>;
 
   return <section className="registration-card" aria-labelledby="registration-title">
@@ -151,6 +151,6 @@ export default function RegistrationForm({ cleaner = false, verifyPhone = false 
         </div>
       </fieldset>
     </form>
-    <p>Already registered? <Link href="/#sign-in-title">Sign in</Link></p>
+    <p>Already registered? <Link href="/sign-in">Sign in</Link></p>
   </section>;
 }

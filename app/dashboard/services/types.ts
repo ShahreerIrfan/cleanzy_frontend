@@ -29,7 +29,6 @@ export type Service = CatalogItem & {
   categories: string[];
   category: number | null;
   checklist: { title: string; items: string[] }[];
-  exclusions: string[];
 };
 export type Category = CatalogItem;
 export type CatalogView = "all" | "categories" | "add-ons";

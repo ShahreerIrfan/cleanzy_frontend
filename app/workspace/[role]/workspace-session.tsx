@@ -9,7 +9,7 @@ export default async function WorkspaceSession({ workspace }: { workspace: "cust
   const session = await cookies();
   const access = session.get(cookieNames.access)?.value;
   const canRefresh = session.has(cookieNames.refresh);
-  if (!access && !canRefresh) redirect("/");
+  if (!access && !canRefresh) redirect("/sign-in");
 
   let response: Response | undefined;
   if (access) {
@@ -20,14 +20,14 @@ export default async function WorkspaceSession({ workspace }: { workspace: "cust
     }
   }
   if (!response || response.status === 401) {
-    if (!canRefresh) redirect("/");
+    if (!canRefresh) redirect("/sign-in");
     return <SessionButton action="refresh" />;
   }
   if (!response.ok) return <p role="alert">Your workspace is temporarily unavailable.</p>;
 
   const user: { role: unknown; email?: string; phone_number?: string } = await response.json();
   const destination = workspaceForRole(user.role);
-  if (!destination) redirect("/");
+  if (!destination) redirect("/sign-in");
   if (destination !== "/workspace/" + workspace) redirect(destination);
 
   return (

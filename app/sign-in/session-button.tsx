@@ -20,7 +20,7 @@ export default function SessionButton({ action, fallback }: { action: "refresh" 
       });
       if (response.ok || response.status === 401) {
         if (action === "refresh" && response.ok) router.refresh();
-        else window.location.replace("/");
+        else window.location.replace("/sign-in");
         return;
       }
       const result = await response.json();

@@ -23,7 +23,7 @@ export default async function DashboardSession({ section = "overview", catalogVi
   const session = await cookies();
   const access = session.get(cookieNames.access)?.value;
   const canRefresh = session.has(cookieNames.refresh);
-  if (!access && !canRefresh) redirect("/");
+  if (!access && !canRefresh) redirect("/sign-in");
 
   let response: Response | undefined;
   if (access) {
@@ -35,16 +35,16 @@ export default async function DashboardSession({ section = "overview", catalogVi
   }
 
   if (!response || response.status === 401) {
-    if (!canRefresh) redirect("/");
+    if (!canRefresh) redirect("/sign-in");
     return <SessionButton action="refresh" fallback={<DashboardSkeleton bookings={section === "bookings" && !bookingId && !bookingSettings} />} />;
   }
 
-  if (response.status === 403) redirect("/");
+  if (response.status === 403) redirect("/sign-in");
   if (!response.ok) return unavailable;
 
   const user: { role: unknown; email?: string; first_name?: string; last_name?: string } = await response.json();
   const { role } = user;
-  if (!isPortalRole(role)) redirect("/");
+  if (!isPortalRole(role)) redirect("/sign-in");
 
   let counts: OverviewCounts | null = null;
   if (section === "overview") {

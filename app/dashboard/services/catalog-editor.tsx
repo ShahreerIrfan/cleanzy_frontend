@@ -6,6 +6,7 @@ import GalleryField, { maxUploadBytes } from "./gallery-field";
 import CoverField from "./cover-field";
 import FormSection from "./form-section";
 import ServiceDetailFields, { serviceDetails } from "./service-detail-fields";
+import RichTextEditor from "./rich-text-editor";
 import { formatPrice, type AddOn, type Category, type Service } from "./types";
 
 type Option = { add_on: number; price_override: string; duration_override_minutes: string; is_active: boolean };
@@ -45,8 +46,10 @@ export default function CatalogEditor({ resource, item, addOns, categories, clos
     const payload = packageMode ? {
       ...details, ...serviceDetails(fields), category: fields.get("category") ? Number(fields.get("category")) : null, remove_image: fields.has("remove_image"), remove_gallery: removed, base_price: price, duration_minutes: duration,
       options: options.map(option => ({
-        ...option, price_override: option.price_override || null,
+        add_on: option.add_on,
+        price_override: option.price_override || null,
         duration_override_minutes: option.duration_override_minutes === "" ? null : Number(option.duration_override_minutes),
+        is_active: option.is_active,
       })),
     } : { ...details, slug, default_price: price, default_duration_minutes: duration };
     const file = fields.get("image");
@@ -81,8 +84,15 @@ export default function CatalogEditor({ resource, item, addOns, categories, clos
           {!packageMode && <label>Slug<input name="slug" value={slug} pattern="[a-z0-9_-]+" maxLength={120} required
             onChange={event => { setSlugEdited(true); setSlug(event.target.value); }} /></label>}
           {packageMode && <label>Short summary<input name="summary" maxLength={240} defaultValue={service?.summary} placeholder="A short overview for the service card" /></label>}
-          <label className="catalog-full">Description<textarea name="description" defaultValue={item?.description}
-            placeholder="Describe what customers can expect" maxLength={2000} rows={4} /></label>
+          {packageMode ? (
+            <div className="catalog-full">
+              <span className="block text-sm font-medium mb-1.5">Description</span>
+              <RichTextEditor name="description" defaultValue={item?.description ?? ""} />
+            </div>
+          ) : (
+            <label className="catalog-full">Description<textarea name="description" defaultValue={item?.description}
+              placeholder="Describe what customers can expect" maxLength={2000} rows={4} /></label>
+          )}
         </div>
         </FormSection>
         {packageMode && <FormSection title="Organization" description="Assign the service to a catalog category." icon="settings" tone="blue">
