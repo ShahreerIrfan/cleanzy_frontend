@@ -32,6 +32,15 @@ export default function Home() {
             fill
             unoptimized
             preload
+            className="hidden md:block"
+          />
+          <Image
+            src="/cleenzy/home-cleaning-hero-mobile.jpg"
+            alt="Team of cleaning professionals cleaning a sunlit modern home"
+            fill
+            unoptimized
+            preload
+            className="md:hidden"
           />
         </div>
         <div className="home-hero-inner">

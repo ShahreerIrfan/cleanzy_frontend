@@ -136,6 +136,15 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(255, 255, 255, 0.82);
+    background: linear-gradient(180deg, rgba(6, 44, 29, 0.72) 0%, rgba(9, 26, 55, 0.52) 55%, rgba(6, 44, 29, 0.78) 100%);
+  }
+  .home-hero h1,
+  .home-hero h1 span:last-child { color: #ffffff; }
+  .home-hero p,
+  .home-hero-benefits li { color: #ecfdf5; }
+  .home-hero-actions a:last-child {
+    background: rgba(255, 255, 255, 0.92);
+    color: #091a37;
+    border-color: transparent;
   }
 }

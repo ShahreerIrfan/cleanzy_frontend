@@ -116,8 +116,7 @@ export default async function ServicesSection() {
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
           <div className="inline-flex items-center justify-center gap-3 mb-3">
             <span className="h-[1px] w-8 bg-emerald-700/30" aria-hidden="true" />
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#e6f7ea] text-[#15803d] text-xs font-bold tracking-[0.12em] uppercase">
-              <SparklesIcon className="w-3.5 h-3.5" />
+            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#e6f7ea] text-[#15803d] text-xs font-bold tracking-[0.12em] uppercase">
               <span>OUR SERVICES</span>
             </span>
             <span className="h-[1px] w-8 bg-emerald-700/30" aria-hidden="true" />
@@ -166,9 +165,7 @@ export default async function ServicesSection() {
                         className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-[#15803d]/40">
-                        <SparklesIcon className="w-10 h-10" />
-                      </div>
+                      <div className="w-full h-full bg-emerald-50" />
                     )}
                   </div>
 

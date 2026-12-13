@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  devIndicators: false,
   cacheComponents: true,
   experimental: { serverActions: { bodySizeLimit: "5mb" } },
   partialPrefetching: true,

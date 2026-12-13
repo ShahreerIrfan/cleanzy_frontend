@@ -43,3 +43,7 @@ body {
 
 .workspace-card h1 { font-size: 1.75rem; font-weight: 700; }
 .workspace-card p { margin: 8px 0 20px; color: var(--body-text); }
+
+nextjs-portal {
+  display: none !important;
+}
