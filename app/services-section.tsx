@@ -109,29 +109,33 @@ export default async function ServicesSection() {
   return (
     <section
       aria-labelledby="explore-services-heading"
-      className="bg-[#f8fcfa] border-t border-slate-200/70 py-16 sm:py-20 lg:py-24"
+      className="bg-gradient-to-b from-[#eaf8ef] via-[#f3fbf6] to-[#ebf7f5] border-t border-emerald-200/60 py-16 sm:py-20 lg:py-24"
     >
-      <div className="w-[min(calc(100%-8vw),1660px)] mx-auto px-[clamp(20px,3vw,52px)]">
-        {/* Centered Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
-          <div className="inline-flex items-center justify-center gap-3 mb-3">
-            <span className="h-[1px] w-8 bg-emerald-700/30" aria-hidden="true" />
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#e6f7ea] text-[#15803d] text-xs font-bold tracking-[0.12em] uppercase">
-              <span>OUR SERVICES</span>
-            </span>
-            <span className="h-[1px] w-8 bg-emerald-700/30" aria-hidden="true" />
+      <div className="w-full max-w-[1660px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)]">
+        {/* Editorial Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10 sm:mb-12">
+          <div className="max-w-xl">
+            <p className="text-xs sm:text-sm font-bold tracking-[0.12em] uppercase text-[#15803d] mb-2">
+              Our Services
+            </p>
+            <h2
+              id="explore-services-heading"
+              className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight text-[#091a37] leading-tight"
+            >
+              Explore Our <span className="text-[#15803d]">Cleaning Services</span>
+            </h2>
+            <p className="mt-2.5 text-base sm:text-lg text-slate-600">
+              Find the right cleaning service for your home, on your schedule.
+            </p>
           </div>
 
-          <h2
-            id="explore-services-heading"
-            className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight text-[#091a37] leading-tight"
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-2 self-start md:self-auto px-5 py-2.5 rounded-xl border border-emerald-300 bg-white hover:bg-emerald-50 text-[#15803d] text-sm font-semibold transition-colors shadow-sm"
           >
-            Explore Our <span className="text-[#15803d]">Cleaning Services</span>
-          </h2>
-
-          <p className="mt-3 text-base sm:text-lg text-slate-600">
-            Find the right cleaning service for your home, on your schedule.
-          </p>
+            <span>View All Services</span>
+            <ArrowRightIcon className="w-4 h-4" />
+          </Link>
         </div>
 
         {/* Dynamic Service Cards */}
@@ -150,7 +154,7 @@ export default async function ServicesSection() {
               return (
                 <article
                   key={service.id}
-                  className="group bg-white rounded-2xl border border-slate-200/80 shadow-[0_4px_20px_rgba(9,26,55,0.05)] hover:shadow-[0_12px_32px_rgba(9,26,55,0.09)] transition-all duration-300 overflow-hidden flex flex-col"
+                  className="group bg-white rounded-2xl border border-slate-200/80 shadow-[0_4px_20px_rgba(9,26,55,0.05)] hover:-translate-y-1 hover:border-emerald-300 hover:shadow-[0_14px_34px_rgba(21,128,61,0.12)] transition-all duration-300 overflow-hidden flex flex-col"
                 >
                   {/* Card Top Cover Image (full image, no cropping) */}
                   <div className="relative aspect-[3/2] w-full overflow-hidden bg-slate-50">

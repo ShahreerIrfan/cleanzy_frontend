@@ -157,7 +157,7 @@ export default function SiteHeader({ isHome = false }: { isHome?: boolean }) {
           background: "linear-gradient(90deg, #3cb138 0%, #249e4d 45%, #0c7e6c 100%)",
         }}
       >
-        <div className="w-[min(calc(100%-8vw),1660px)] mx-auto px-[clamp(20px,3vw,52px)] h-9 flex items-center justify-between gap-4">
+        <div className="w-full max-w-[1660px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)] h-9 flex items-center justify-between gap-4">
           {/* Left Contact Info */}
           <div className="flex items-center gap-3 sm:gap-4 overflow-hidden">
             <a
@@ -235,7 +235,7 @@ export default function SiteHeader({ isHome = false }: { isHome?: boolean }) {
           background: "linear-gradient(90deg, #ffffff 0%, #f6fcf8 60%, #effaf3 100%)",
         }}
       >
-        <div className="w-[min(calc(100%-8vw),1660px)] mx-auto px-[clamp(20px,3vw,52px)] h-[76px] flex items-center justify-between gap-4">
+        <div className="w-full max-w-[1660px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)] h-[76px] flex items-center justify-between gap-4">
           {/* Left: Hamburger (Mobile) + Active Logo */}
           <div className="flex items-center gap-3 shrink-0">
             <button

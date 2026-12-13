@@ -43,9 +43,9 @@ export default function HowItWorksSection() {
   return (
     <section
       aria-labelledby="how-it-works-heading"
-      className="bg-white border-t border-slate-200/70 py-16 sm:py-20 lg:py-24"
+      className="bg-gradient-to-br from-[#fdfcf5] via-[#f5fbf7] to-[#eaf6f3] border-t border-emerald-200/50 py-16 sm:py-20 lg:py-24"
     >
-      <div className="w-[min(calc(100%-8vw),1660px)] mx-auto px-[clamp(20px,3vw,52px)]">
+      <div className="w-full max-w-[1660px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Column: Heading + Connected Vertical Steps */}
           <div className="lg:col-span-6 space-y-8">

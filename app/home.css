@@ -126,12 +126,12 @@
   .home-hero-inner { width: calc(100% - 32px); }
   .home-page .site-header { min-height: 76px; }
   .home-page .site-sign-in-action { min-height: 44px; }
-  .home-hero { min-height: 440px; }
-  .home-hero-content { width: 100%; padding: 32px 12px; }
+  .home-hero { min-height: 500px; }
+  .home-hero-content { width: 100%; padding: 48px 16px; }
   .home-hero h1 { font-size: clamp(1.875rem, 6.8vw, 2.75rem); }
   .home-hero-underline { width: min(36%, 230px); margin-left: 30%; }
   .home-hero-actions a { padding-inline: 12px; flex: 1 1 130px; }
-  .home-hero-benefits li { max-width: none; }
+  .home-hero-benefits { display: none; }
   .home-hero-photo::after {
     content: "";
     position: absolute;

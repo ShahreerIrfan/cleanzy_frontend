@@ -6,6 +6,9 @@ import SignInIcon from "./sign-in/sign-in-icon";
 import SiteHeader from "./sign-in/site-header";
 import ServicesSection from "./services-section";
 import HowItWorksSection from "./how-it-works-section";
+import ReviewsSection from "./reviews-section";
+import FaqSection from "./faq-section";
+import SiteFooter from "./site-footer";
 import "./sign-in/sign-in.css";
 import "./home.css";
 
@@ -69,6 +72,9 @@ export default function Home() {
         <ServicesSection />
       </Suspense>
       <HowItWorksSection />
+      <ReviewsSection />
+      <FaqSection />
+      <SiteFooter />
     </div>
   );
 }

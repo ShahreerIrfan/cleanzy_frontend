@@ -135,6 +135,23 @@ export default function BookingSummaryCard({
           Vetted professionals · Eco-friendly supplies · Satisfaction guaranteed
         </p>
       </div>
+
+      {/* Sticky Mobile Bottom Quick-Book Bar */}
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 flex items-center justify-between gap-3 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+        <div>
+          <p className="text-lg font-extrabold text-[#091a37] leading-tight">
+            {formatPrice(totalPrice)} <span className="text-xs font-semibold text-slate-500">CAD</span>
+          </p>
+          <p className="text-[11px] text-slate-500">{durationLabel}</p>
+        </div>
+        <Link
+          href={bookHref}
+          className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0e7a28] hover:bg-[#0a5e1e] text-white text-sm font-semibold shadow-sm transition-colors shrink-0"
+        >
+          <span>Book Now</span>
+          <ArrowRightIcon className="w-4 h-4" />
+        </Link>
+      </div>
     </aside>
   );
 }

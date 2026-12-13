@@ -65,7 +65,7 @@ export default function ServicePage({ params }: PageProps<"/services/[slug]">) {
       <Suspense fallback={null}>
         <SiteHeader />
       </Suspense>
-      <main className="w-[min(calc(100%-8vw),1660px)] mx-auto px-[clamp(20px,3vw,52px)] py-8 sm:py-12">
+      <main className="w-full max-w-[1660px] mx-auto px-3 sm:px-6 lg:px-[clamp(24px,4vw,64px)] pt-5 pb-24 sm:py-12">
         <Suspense fallback={<p role="status" className="text-sm text-slate-600 py-12">Loading service…</p>}>
           <ServiceContent params={params} />
         </Suspense>
