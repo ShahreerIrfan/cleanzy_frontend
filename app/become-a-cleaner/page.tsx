@@ -7,7 +7,7 @@ import "../registration/registration.css";
 export const metadata: Metadata = { title: "Become a cleaner | Cleenzy" };
 
 export default function BecomeACleanerPage() {
-  return <div className="sign-in-page registration-page">
+  return <div className="sign-in-page registration-page overflow-x-hidden">
     <SiteHeader />
     <main className="registration-shell"><RegistrationForm cleaner /></main>
   </div>;

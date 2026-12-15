@@ -17,7 +17,13 @@ export async function submitRegistration(kind: "customer" | "cleaner", body: Rec
     if (response.status === 409) return { error: "An account already uses this email or phone. Sign in or use different details." };
     if (response.status === 401) return { error: "The code is incorrect or expired. Try again or request a new code." };
     if (response.status === 429) return { error: "Too many attempts. Wait before trying again." };
-    if (response.status === 400) return { error: "Check the required fields and choose a password that is unique and hard to guess." };
+    if (response.status === 400) {
+      const data = await response.json().catch(() => null);
+      const firstError = data && typeof data === "object"
+        ? Object.values(data).flat().find((v): v is string => typeof v === "string")
+        : undefined;
+      return { error: firstError ?? "Please check your details (valid phone number, unused email) and try again." };
+    }
   } catch {
     // The registration UI keeps the entered values available for retry.
   }

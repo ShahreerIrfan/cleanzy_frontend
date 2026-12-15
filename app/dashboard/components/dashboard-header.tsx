@@ -19,6 +19,9 @@ export default function DashboardHeader({ email, role, displayName, bookingList 
           <div className="dash-popover" role="status">Toronto, ON · Current location</div>
         </details>
         <DashboardSearch placeholder={bookingList ? "Search anything…" : undefined} />
+        <a href="/" target="_blank" rel="noopener noreferrer" className="dash-control" title="View Website">
+          View Website
+        </a>
         <details className="dash-dropdown dash-notifications">
           <summary className="dash-icon-button" aria-label="Notifications"><DashboardIcon name="bell" /></summary>
           <div className="dash-popover" role="status">No notifications available.</div>

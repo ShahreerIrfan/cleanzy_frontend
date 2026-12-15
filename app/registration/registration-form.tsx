@@ -344,7 +344,7 @@ export default function RegistrationForm({ cleaner = false, verifyPhone = false 
 
               <div className="pt-2 border-t border-slate-200/70 text-sm">
                 <p className="text-xs text-slate-500 mb-1">Experience ({work.years_experience} years)</p>
-                <p className="text-slate-700 leading-relaxed line-clamp-3">{work.experience}</p>
+                <p className="text-slate-700 leading-relaxed line-clamp-3 break-words">{work.experience}</p>
               </div>
             </div>
           </div>
