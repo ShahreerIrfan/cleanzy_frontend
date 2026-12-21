@@ -166,7 +166,7 @@ export default function SiteFooter() {
         {/* Bottom Copyright & Payment Icons */}
         <div className="mt-10 pt-6 border-t border-white/15 flex flex-col items-center justify-center text-center gap-3 text-xs text-emerald-100/75">
           <PaymentIcons />
-          <p>&copy; {new Date().getFullYear()} Cleenzy. All rights reserved.</p>
+          <p>&copy; 2026 Cleenzy. All rights reserved.</p>
         </div>
       </div>
     </footer>
