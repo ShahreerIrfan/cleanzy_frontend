@@ -15,9 +15,11 @@ export default function CategoryManager({ items, canEdit }: { items: Category[];
     setBusy(true);
     setMessage("");
     try {
+      const imageInput = fields.get("image");
+      const imageFile = imageInput instanceof File && imageInput.size > 0 ? imageInput : undefined;
       const result = await saveCatalogItem("service-categories", editing?.id ?? null, {
         name: String(fields.get("name")).trim(), description: String(fields.get("description")).trim(), is_active: fields.has("active"),
-      });
+      }, imageFile);
       if (result.error) setMessage(result.error);
       else { setEditing(undefined); setMessage("Category saved."); }
     } catch {
@@ -43,6 +45,19 @@ export default function CategoryManager({ items, canEdit }: { items: Category[];
               <label>Name<input name="name" defaultValue={editing?.name} maxLength={120} required /></label>
               <label className="catalog-check"><input type="checkbox" name="active" defaultChecked={editing?.is_active ?? true} />Active</label>
               <label className="catalog-full">Description<textarea name="description" defaultValue={editing?.description} maxLength={2000} rows={3} /></label>
+              <label className="catalog-full">
+                Category image
+                <input type="file" name="image" accept="image/*" />
+              </label>
+              {(editing as (Category & { image_url?: string | null }) | null)?.image_url && (
+                <div className="catalog-full">
+                  <img
+                    src={(editing as Category & { image_url?: string | null }).image_url!}
+                    alt={editing?.name ?? "Category"}
+                    style={{ width: 64, height: 64, objectFit: "cover", borderRadius: 8, border: "1px solid #e2e8f0" }}
+                  />
+                </div>
+              )}
             </div>
           </FormSection>
           <div className="catalog-form-actions">
