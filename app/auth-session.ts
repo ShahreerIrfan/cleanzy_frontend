@@ -5,9 +5,9 @@ const originUrl = new URL(configuredOrigin);
 export const appOrigin = originUrl.origin;
 
 const secure = originUrl.protocol === "https:";
-const loopback = originUrl.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(originUrl.hostname);
-if (configuredOrigin !== appOrigin || (!secure && !loopback)) {
-  throw new Error("APP_ORIGIN must be a canonical HTTPS origin or a loopback development origin.");
+const allowedHttp = originUrl.protocol === "http:";
+if (configuredOrigin !== appOrigin || (!secure && !allowedHttp)) {
+  throw new Error("APP_ORIGIN must be a canonical HTTP or HTTPS origin.");
 }
 
 const prefix = secure ? "__Host-" : "";
