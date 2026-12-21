@@ -68,16 +68,17 @@ export default function CategoryManager({ items, canEdit }: { items: Category[];
       </form>}
       <div className="dash-table-scroll catalog-table" role="region" aria-label="Service categories" tabIndex={0}>
         <table>
-          <thead><tr><th scope="col">Category</th><th scope="col">Description</th><th scope="col">Status</th>
+          <thead><tr><th scope="col">Category</th><th scope="col">Description</th><th scope="col">Services</th><th scope="col">Status</th>
             {canEdit && <th scope="col">Actions</th>}</tr></thead>
           <tbody>{items.map(item => <tr key={item.id}>
             <th scope="row">{item.name}</th><td>{item.description || "—"}</td>
+            <td>{(item as Category & { services_count?: number }).services_count ?? 0}</td>
             <td><span className="catalog-status" data-active={item.is_active}>{item.is_active ? "Active" : "Inactive"}</span></td>
             {canEdit && <td><button className="dash-link" type="button" aria-label={`Edit ${item.name}`} onClick={() => {
               setEditing(item); setMessage("");
             }}>Edit</button></td>}
           </tr>)}
-          {!items.length && <tr><td colSpan={canEdit ? 4 : 3}>No service categories yet.</td></tr>}</tbody>
+          {!items.length && <tr><td colSpan={canEdit ? 5 : 4}>No service categories yet.</td></tr>}</tbody>
         </table>
       </div>
     </section>
