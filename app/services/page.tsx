@@ -86,7 +86,7 @@ export default function ServicesPage() {
 async function ServiceList() {
   let response: Response | undefined;
   try {
-    response = await djangoRequest("/api/services/");
+    response = await djangoRequest("/api/services/", { revalidate: 60 });
   } catch {
     /* Display a public catalog error below. */
   }

@@ -95,7 +95,7 @@ export default async function ServicesSection() {
   let unavailable = false;
 
   try {
-    const response = await djangoRequest("/api/services/");
+    const response = await djangoRequest("/api/services/", { revalidate: 60 });
     if (response.ok) {
       const data: PublicService[] = await response.json();
       services = data.filter((item) => item.is_active !== false).slice(0, 4);

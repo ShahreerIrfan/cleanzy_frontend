@@ -41,7 +41,7 @@ export function workspaceForRole(role: unknown) {
 
 export async function djangoRequest(
   path: string,
-  options: { body?: Record<string, unknown>; form?: FormData; access?: string; method?: "POST" | "PATCH" } = {},
+  options: { body?: Record<string, unknown>; form?: FormData; access?: string; method?: "POST" | "PATCH"; revalidate?: number } = {},
 ) {
   const headers = new Headers({ Accept: "application/json" });
   if (options.body) {
@@ -55,7 +55,9 @@ export async function djangoRequest(
     method: options.method ?? ((options.body || options.form) ? "POST" : "GET"),
     headers,
     body: options.form ?? (options.body ? JSON.stringify(options.body) : undefined),
-    cache: "no-store",
+    ...(options.revalidate !== undefined
+      ? { next: { revalidate: options.revalidate } }
+      : { cache: "no-store" as const }),
     redirect: "error",
     signal: AbortSignal.timeout(10_000),
   });
