@@ -30,7 +30,7 @@ export default function Home() {
       <main className="home-hero">
         <div className="home-hero-photo">
           <Image
-            src="/cleenzy/home-cleaning-hero-1920x730.svg"
+            src="/cleenzy/home-cleaning-hero.webp"
             alt="Team of cleaning professionals cleaning a sunlit modern home"
             fill
             unoptimized
